@@ -16,5 +16,7 @@ class Lingkungan extends Model
         'livelihood',
         'description',
         'image',
+        'image2',
+        'image3',
     ];
 }

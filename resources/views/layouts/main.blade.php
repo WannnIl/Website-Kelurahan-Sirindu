@@ -108,7 +108,7 @@
         }
         
         .nav-links > li:last-child {
-            margin-left: 1rem;
+            /* removed margin-left to fix gap */
         }
 
         .nav-links a {
@@ -287,15 +287,17 @@
         .navbar .nav-links a.btn-glass {
             color: var(--primary-dark);
             background: transparent;
-            border: 1px solid transparent;
+            border: 1px solid rgba(0, 0, 0, 0.2);
             box-shadow: none;
             backdrop-filter: none;
             -webkit-backdrop-filter: none;
-            padding: 0.65rem 1.25rem;
+            padding: 0.45rem 1.15rem;
+            border-radius: 50px;
         }
 
         .navbar .nav-links a.btn-glass:hover {
-            background: rgba(0, 0, 0, 0.04);
+            background: rgba(37, 99, 235, 0.05);
+            border-color: rgba(37, 99, 235, 0.4);
             color: var(--primary);
         }
 
@@ -415,17 +417,19 @@
             font-size: 1.125rem;
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/chat-widget.css') }}">
     @yield('styles')
 </head>
 <body>
     <nav class="navbar @yield('navbar_class')">
         <div class="nav-container">
-            <a href="{{ route('home') }}" class="logo">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
-                </svg>
-                Sirindu
+            <a href="{{ route('home') }}" class="logo" style="display: flex; align-items: center; gap: 0.7rem; text-decoration: none;">
+                <!-- Menggunakan logo pemerintah daerah (pastikan file logo.png ada di folder public/images) -->
+                <img src="{{ asset('images/logo.png') }}" alt="Logo Majene" style="width: 44px; height: auto;">
+                <div style="display: flex; flex-direction: column; line-height: 1.15;">
+                    <span style="font-size: 1.3rem; font-weight: 800; letter-spacing: -0.5px;">Kelurahan Sirindu</span>
+                    <span style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.75;">Kabupaten Majene</span>
+                </div>
             </a>
             <ul class="nav-links">
                 <li><a href="{{ route('home') }}" class="btn btn-glass">Beranda</a></li>
@@ -437,12 +441,12 @@
                         <li><a href="{{ route('lingkungan') }}">Data Wilayah & Lingkungan</a></li>
                     </ul>
                 </li>
+                <li><a href="{{ route('kkn') }}" class="btn btn-glass">Profil Mahasiswa KKN</a></li>
                 <li class="dropdown">
                     <a class="btn btn-glass" style="cursor: pointer;">Informasi Publik <i class="dropdown-icon">▼</i></a>
                     <ul class="dropdown-menu">
                         <li><a href="{{ route('potensi') }}">Potensi & UMKM</a></li>
                         <li><a href="{{ route('berita') }}">Berita & Kegiatan</a></li>
-                        <li><a href="{{ route('kkn') }}">Mahasiswa KKN</a></li>
                     </ul>
                 </li>
             </ul>
@@ -531,6 +535,7 @@
             }
         });
     </script>
+    <script src="{{ asset('js/chat-widget.js') }}"></script>
     @yield('scripts')
 </body>
 </html>

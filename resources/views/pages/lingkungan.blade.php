@@ -21,8 +21,8 @@
                 @php
                     $popString = $lingkungan->population ?: '0';
                     $popNum = (int) filter_var($popString, FILTER_SANITIZE_NUMBER_INT);
-                    $totalPop = 4520; 
-                    $percentage = $totalPop > 0 ? min(100, round(($popNum / $totalPop) * 100)) : 0;
+                    $totalPop = $totalPopulation ?? 0; 
+                    $percentage = $totalPop > 0 ? min(100, round(($popNum / $totalPop) * 100, 1)) : 0;
                     $isEven = $index % 2 !== 0; 
                 @endphp
 
@@ -30,8 +30,24 @@
                     
                     <!-- Image Column -->
                     <div class="lingkungan-img-col" data-aos="{{ $isEven ? 'fade-left' : 'fade-right' }}" data-aos-duration="1000">
-                        @if($lingkungan->image)
-                            <img src="{{ asset('storage/' . $lingkungan->image) }}" alt="{{ $lingkungan->name }}">
+                        @php
+                            $images = array_filter([$lingkungan->image, $lingkungan->image2, $lingkungan->image3]);
+                        @endphp
+                        
+                        @if(count($images) > 0)
+                            <div class="slider-container" id="slider-{{ $lingkungan->id }}">
+                                @foreach($images as $key => $img)
+                                    <img src="{{ asset('storage/' . $img) }}" alt="{{ $lingkungan->name }} Slide {{ $loop->iteration }}" class="slider-slide {{ $loop->first ? 'active' : '' }}">
+                                @endforeach
+                                
+                                @if(count($images) > 1)
+                                <div class="slider-indicators">
+                                    @foreach($images as $key => $img)
+                                        <div class="slider-dot {{ $loop->first ? 'active' : '' }}" onclick="goToSlide('slider-{{ $lingkungan->id }}', {{ $loop->index }})"></div>
+                                    @endforeach
+                                </div>
+                                @endif
+                            </div>
                         @else
                             <div class="lingkungan-placeholder">
                                 <div class="placeholder-bg"></div>
@@ -139,8 +155,54 @@
         transition: transform 0.5s ease;
     }
     
-    .lingkungan-row:hover .lingkungan-img-col img {
+    .lingkungan-row:hover .lingkungan-img-col img.slider-slide {
         transform: scale(1.02);
+    }
+    
+    /* Slider Styles */
+    .slider-container {
+        width: 100%;
+        height: 400px;
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    }
+    .slider-slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 0.8s ease-in-out, transform 0.5s ease;
+        object-fit: cover;
+        z-index: 1;
+    }
+    .slider-slide.active {
+        opacity: 1;
+        z-index: 2;
+    }
+    .slider-indicators {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 6px;
+        z-index: 3;
+    }
+    .slider-dot {
+        width: 12px;
+        height: 4px;
+        border-radius: 2px;
+        background: rgba(255,255,255,0.4);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    .slider-dot.active {
+        width: 24px;
+        background: rgba(255,255,255,1);
     }
 
     .lingkungan-placeholder {
@@ -349,4 +411,52 @@
         }
     }
 </style>
+@endsection
+
+@section('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const sliders = document.querySelectorAll('.slider-container');
+        
+        sliders.forEach(slider => {
+            const slides = slider.querySelectorAll('.slider-slide');
+            const dots = slider.querySelectorAll('.slider-dot');
+            if (slides.length <= 1) return;
+            
+            let currentSlide = 0;
+            const slideCount = slides.length;
+            
+            // Auto slide every 4 seconds
+            setInterval(() => {
+                slides[currentSlide].classList.remove('active');
+                if (dots.length) dots[currentSlide].classList.remove('active');
+                
+                currentSlide = (currentSlide + 1) % slideCount;
+                
+                slides[currentSlide].classList.add('active');
+                if (dots.length) dots[currentSlide].classList.add('active');
+            }, 4000);
+        });
+    });
+
+    function goToSlide(sliderId, index) {
+        const slider = document.getElementById(sliderId);
+        if (!slider) return;
+        
+        const slides = slider.querySelectorAll('.slider-slide');
+        const dots = slider.querySelectorAll('.slider-dot');
+        
+        // Find currently active
+        let currentSlide = 0;
+        slides.forEach((s, i) => {
+            if (s.classList.contains('active')) currentSlide = i;
+        });
+        
+        slides[currentSlide].classList.remove('active');
+        if (dots.length) dots[currentSlide].classList.remove('active');
+        
+        slides[index].classList.add('active');
+        if (dots.length) dots[index].classList.add('active');
+    }
+</script>
 @endsection

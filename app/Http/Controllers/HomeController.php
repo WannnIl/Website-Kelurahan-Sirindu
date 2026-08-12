@@ -13,7 +13,15 @@ class HomeController extends Controller
     {
         $articles = \App\Models\Article::latest('published_at')->take(3)->get();
         $agendas = \App\Models\Agenda::orderBy('date', 'desc')->take(4)->get();
-        return view('welcome', compact('articles', 'agendas'));
+        
+        // Fetch demographic or provide fallback data
+        $demographic = \App\Models\Demographic::first() ?? new \App\Models\Demographic([
+            'total_population' => 1819,
+            'male_population' => 868,
+            'female_population' => 951,
+        ]);
+        
+        return view('welcome', compact('articles', 'agendas', 'demographic'));
     }
 
     public function profil()
@@ -31,7 +39,10 @@ class HomeController extends Controller
     public function lingkungan()
     {
         $lingkungans = \App\Models\Lingkungan::all();
-        return view('pages.lingkungan', compact('lingkungans'));
+        $demographic = \App\Models\Demographic::first();
+        $totalPopulation = $demographic && $demographic->total_population > 0 ? $demographic->total_population : 1819;
+        
+        return view('pages.lingkungan', compact('lingkungans', 'totalPopulation'));
     }
 
     public function potensi()

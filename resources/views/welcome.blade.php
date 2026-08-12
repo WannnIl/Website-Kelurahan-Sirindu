@@ -9,7 +9,7 @@
     .slider-container {
         position: relative;
         width: 100%;
-        height: calc(100vh - 80px); /* Fill screen minus navbar */
+        height: 100vh; /* Fill full screen */
         overflow: hidden;
         margin-top: -80px; /* Offset to go under navbar since navbar is fixed */
     }
@@ -48,6 +48,89 @@
         font-size: 1.5rem;
         color: #ffffff !important;
         text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+        margin-bottom: 2rem;
+        max-width: 800px;
+    }
+    
+    .hero-buttons {
+        display: flex;
+        gap: 1.25rem;
+        margin-top: 1rem;
+        animation: heroFadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.5s backwards;
+    }
+
+    .btn-hero-solid {
+        background: #ffffff;
+        color: #0f172a;
+        padding: 0.9rem 2.25rem;
+        border-radius: 99px;
+        font-weight: 800;
+        font-size: 1.05rem;
+        text-decoration: none;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        letter-spacing: -0.2px;
+    }
+
+    .btn-hero-solid:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 35px -5px rgba(255,255,255,0.3);
+        background: #f8fafc;
+        color: var(--primary-dark);
+    }
+
+    .btn-hero-glass {
+        background: rgba(15, 23, 42, 0.35);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        color: #ffffff;
+        padding: 0.9rem 2.25rem;
+        border-radius: 99px;
+        font-weight: 700;
+        font-size: 1.05rem;
+        text-decoration: none;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+        letter-spacing: -0.2px;
+    }
+
+    .btn-hero-glass svg {
+        transition: transform 0.3s ease;
+    }
+
+    .btn-hero-glass:hover {
+        transform: translateY(-4px);
+        background: rgba(255, 255, 255, 0.15);
+        border-color: rgba(255, 255, 255, 0.8);
+        box-shadow: 0 20px 35px -5px rgba(0,0,0,0.2);
+    }
+
+    .btn-hero-glass:hover svg {
+        transform: translateX(4px);
+    }
+
+    @keyframes heroFadeUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @media (max-width: 640px) {
+        .hero-buttons {
+            flex-direction: column;
+            width: 100%;
+            padding: 0 2rem;
+        }
+        .btn-hero-solid, .btn-hero-glass {
+            width: 100%;
+            justify-content: center;
+        }
     }
 </style>
 
@@ -56,23 +139,35 @@
         <div class="slide-overlay">
             <h1 class="slide-title">Selamat Datang di Kelurahan Sirindu</h1>
             <p class="slide-subtitle">Lingkungan Asri, Warga Berseri</p>
+            <div class="hero-buttons">
+                <a href="{{ route('profil') }}" class="btn-hero-solid">Profil Kelurahan</a>
+                <a href="#jelajahi" class="btn-hero-glass">Jelajahi <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg></a>
+            </div>
         </div>
     </div>
     <div class="slide" style="background-image: url('{{ asset('images/home/slide2.jpg') }}');">
         <div class="slide-overlay">
             <h1 class="slide-title">Membangun Bersama</h1>
             <p class="slide-subtitle">Gotong royong untuk kemajuan desa</p>
+            <div class="hero-buttons">
+                <a href="{{ route('profil') }}" class="btn-hero-solid">Profil Kelurahan</a>
+                <a href="#jelajahi" class="btn-hero-glass">Jelajahi <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg></a>
+            </div>
         </div>
     </div>
     <div class="slide" style="background-image: url('{{ asset('images/home/slide3.jpg') }}');">
         <div class="slide-overlay">
             <h1 class="slide-title">Pelayanan Prima</h1>
             <p class="slide-subtitle">Berdedikasi melayani seluruh warga</p>
+            <div class="hero-buttons">
+                <a href="{{ route('profil') }}" class="btn-hero-solid">Profil Kelurahan</a>
+                <a href="#jelajahi" class="btn-hero-glass">Jelajahi <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg></a>
+            </div>
         </div>
     </div>
 </div>
 
-<section class="statistik-premium" style="padding: 7rem 0; background: #ffffff; position: relative; overflow: hidden; border-top: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9;">
+<section id="jelajahi" class="statistik-premium" style="padding: 7rem 0; background: #ffffff; position: relative; overflow: hidden; border-top: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9;">
     <!-- Minimalist dotted background -->
     <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: radial-gradient(#e2e8f0 1px, transparent 1px); background-size: 32px 32px; opacity: 0.5;"></div>
     
@@ -103,7 +198,7 @@
                         <span style="font-size: 0.9rem; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 1px;">Total Penduduk</span>
                         <svg width="24" height="24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
                     </div>
-                    <div class="stat-number" style="font-size: 4rem; font-weight: 800; color: #0f172a; line-height: 1; letter-spacing: -2px; margin-bottom: 0.5rem;" data-target="4520">0</div>
+                    <div class="stat-number" style="font-size: 4rem; font-weight: 800; color: #0f172a; line-height: 1; letter-spacing: -2px; margin-bottom: 0.5rem;" data-target="{{ $demographic->total_population }}">0</div>
                     <div style="font-size: 0.9rem; color: #94a3b8; font-weight: 500;">Tersebar di 5 Lingkungan</div>
                 </div>
                 
@@ -121,13 +216,13 @@
                         <!-- Stat 3: Laki-laki -->
                         <div style="background: white; border: 1px solid #e2e8f0; padding: 1.5rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.02); transition: all 0.3s ease;" data-aos="fade-up" data-aos-delay="300" class="stat-premium-card">
                             <span style="font-size: 0.75rem; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 0.5rem;">Laki-laki</span>
-                            <div class="stat-number" style="font-size: 1.8rem; font-weight: 800; color: var(--primary); line-height: 1; letter-spacing: -1px;" data-target="2215">0</div>
+                            <div class="stat-number" style="font-size: 1.8rem; font-weight: 800; color: var(--primary); line-height: 1; letter-spacing: -1px;" data-target="{{ $demographic->male_population }}">0</div>
                         </div>
                         
                         <!-- Stat 4: Perempuan -->
                         <div style="background: white; border: 1px solid #e2e8f0; padding: 1.5rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.02); transition: all 0.3s ease;" data-aos="fade-up" data-aos-delay="400" class="stat-premium-card">
                             <span style="font-size: 0.75rem; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 0.5rem;">Perempuan</span>
-                            <div class="stat-number" style="font-size: 1.8rem; font-weight: 800; color: #e11d48; line-height: 1; letter-spacing: -1px;" data-target="2305">0</div>
+                            <div class="stat-number" style="font-size: 1.8rem; font-weight: 800; color: #e11d48; line-height: 1; letter-spacing: -1px;" data-target="{{ $demographic->female_population }}">0</div>
                         </div>
                     </div>
                 </div>

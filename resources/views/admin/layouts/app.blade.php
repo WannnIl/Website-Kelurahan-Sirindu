@@ -3,148 +3,227 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Panel – Kelurahan Sirindu</title>
+    <title>Admin — Kelurahan Sirindu</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
-            --primary:       #2563eb;
-            --primary-light: #3b82f6;
-            --primary-dark:  #1d4ed8;
-            --primary-bg:    #eff6ff;
-            --danger:        #ef4444;
-            --danger-dark:   #dc2626;
-            --warning:       #f59e0b;
-            --warning-dark:  #d97706;
-            --success:       #10b981;
-            --sidebar-bg:    #0f172a;
-            --sidebar-item:  #1e293b;
-            --sidebar-hover: #334155;
-            --sidebar-active:#2563eb;
-            --sidebar-text:  #94a3b8;
-            --sidebar-text-active: #f1f5f9;
-            --bg:            #f1f5f9;
-            --surface:       #ffffff;
-            --border:        #e2e8f0;
-            --text-main:     #1e293b;
-            --text-muted:    #64748b;
+            --blue:       #2563eb;
+            --blue-soft:  #eff6ff;
+            --blue-glow:  rgba(37, 99, 235, 0.18);
+            --danger:     #ef4444;
+            --warning:    #f59e0b;
+            --success:    #10b981;
+            --ink:        #0d1117;
+            --ink-2:      #1e293b;
+            --muted:      #64748b;
+            --ghost:      #f1f5f9;
+            --line:       #e2e8f0;
+            --white:      #ffffff;
+
+            /* Sidebar palette */
+            --sb-bg:      #111827;
+            --sb-border:  rgba(255,255,255,0.06);
+            --sb-text:    #94a3b8;
+            --sb-hover:   rgba(255,255,255,0.05);
+            --sb-active-text: #ffffff;
+            --sb-width:   240px;
         }
+
+        html, body { height: 100%; }
 
         body {
             font-family: 'Inter', sans-serif;
-            background-color: var(--bg);
-            color: var(--text-main);
+            background: #f1f5f9;
+            color: var(--ink-2);
             display: flex;
             height: 100vh;
             overflow: hidden;
         }
 
-        /* ─── SIDEBAR ─── */
+        /* ═══════════════════════════════════════
+           SIDEBAR
+        ═══════════════════════════════════════ */
         .sidebar {
-            width: 230px;
-            min-width: 230px;
-            background-color: var(--sidebar-bg);
+            width: var(--sb-width);
+            min-width: var(--sb-width);
+            background: var(--sb-bg);
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            box-shadow: 4px 0 24px rgba(0,0,0,0.15);
-        }
-
-        .sidebar-header {
-            padding: 1.25rem 1.5rem;
-            border-bottom: 1px solid rgba(255,255,255,0.06);
             flex-shrink: 0;
-        }
-        .sidebar-header .brand {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: #f1f5f9;
-        }
-        .sidebar-header .brand-sub {
-            font-size: 0.72rem;
-            color: var(--sidebar-text);
-            margin-top: 0.15rem;
+            position: relative;
         }
 
-        .sidebar-section-label {
-            padding: 1rem 1.5rem 0.35rem;
-            font-size: 0.68rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: #475569;
+        /* Subtle noise/grain texture via pseudo-element */
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ── Brand ── */
+        .sb-brand {
+            padding: 1.5rem 1.25rem 1.25rem;
             flex-shrink: 0;
-        }
-
-        .sidebar-nav {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-
-        .sidebar-menu {
-            list-style: none;
-            padding: 0.25rem 0.6rem;
-            margin: 0;
-        }
-
-        .sidebar-menu li { width: 100%; }
-
-        .sidebar-menu a,
-        .sidebar-menu button {
             display: flex;
             align-items: center;
-            gap: 0.65rem;
-            width: 100%;
-            text-align: left;
-            padding: 0.55rem 0.85rem;
-            color: var(--sidebar-text);
-            text-decoration: none;
-            border: none;
-            background: none;
-            font-size: 0.85rem;
+            gap: 0.75rem;
+            position: relative;
+            z-index: 1;
+            border-bottom: 1px solid var(--sb-border);
+        }
+
+        .sb-brand-mark {
+            width: 34px;
+            height: 34px;
+            background: var(--blue);
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(37,99,235,0.4);
+        }
+
+        .sb-brand-text {
+            line-height: 1.2;
+        }
+        .sb-brand-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 800;
+            color: #f1f5f9;
+            letter-spacing: -0.3px;
+        }
+        .sb-brand-sub {
+            font-size: 0.68rem;
+            color: #475569;
             font-weight: 500;
-            cursor: pointer;
-            border-radius: 7px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 1px;
+        }
+
+        /* ── Nav scroll ── */
+        .sb-nav {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem 0;
+            position: relative;
+            z-index: 1;
+        }
+        .sb-nav::-webkit-scrollbar { display: none; }
+
+        /* ── Section label ── */
+        .sb-section {
+            padding: 1.25rem 1.5rem 0.5rem;
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: #334155;
+        }
+
+        /* ── Nav link ── */
+        .sb-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.6rem 1rem;
+            margin: 0 0.75rem 0.1rem;
+            border-radius: 10px;
+            color: var(--sb-text);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
             transition: all 0.2s ease;
-            font-family: 'Inter', sans-serif;
+            position: relative;
         }
 
-        .sidebar-menu a:hover,
-        .sidebar-menu button:hover {
-            background-color: var(--sidebar-hover);
-            color: var(--sidebar-text-active);
+        .sb-link:hover {
+            background: var(--sb-hover);
+            color: #cbd5e1;
         }
 
-        .sidebar-menu a.active {
-            background-color: var(--sidebar-active);
-            color: #ffffff;
+        /* Active state — pill with left accent line */
+        .sb-link.active {
+            background: rgba(37, 99, 235, 0.12);
+            color: #93c5fd;
             font-weight: 600;
         }
 
-        .sidebar-menu form { display: block; width: 100%; }
+        .sb-link.active::before {
+            content: '';
+            position: absolute;
+            left: -0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 60%;
+            background: var(--blue);
+            border-radius: 0 3px 3px 0;
+        }
 
-        .menu-icon {
-            width: 16px;
-            height: 16px;
+        .sb-icon {
+            width: 17px;
+            height: 17px;
             flex-shrink: 0;
             opacity: 0.7;
+            transition: opacity 0.2s;
         }
-        .sidebar-menu a:hover .menu-icon,
-        .sidebar-menu a.active .menu-icon { opacity: 1; }
+        .sb-link:hover .sb-icon,
+        .sb-link.active .sb-icon { opacity: 1; }
 
-        .sidebar-footer {
-            padding: 0.75rem 0.6rem;
-            border-top: 1px solid rgba(255,255,255,0.06);
-            flex-shrink: 0;
+        .sb-link-label { flex: 1; }
+
+        /* ── Divider ── */
+        .sb-divider {
+            height: 1px;
+            background: var(--sb-border);
+            margin: 0.75rem 1.25rem;
         }
 
-        /* ─── MAIN CONTENT ─── */
-        .main-content {
+        /* ── Footer ── */
+        .sb-footer {
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid var(--sb-border);
+            padding: 1rem 0.75rem;
+        }
+
+        .sb-logout {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            width: 100%;
+            padding: 0.6rem 1rem;
+            border-radius: 10px;
+            background: none;
+            border: none;
+            color: #f87171;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+            text-align: left;
+        }
+        .sb-logout:hover {
+            background: rgba(239,68,68,0.08);
+            color: #fca5a5;
+        }
+
+        /* ═══════════════════════════════════════
+           MAIN SHELL
+        ═══════════════════════════════════════ */
+        .shell {
             flex: 1;
             display: flex;
             flex-direction: column;
@@ -152,283 +231,418 @@
             min-width: 0;
         }
 
-        .header {
-            background-color: var(--surface);
-            padding: 0 2rem;
-            height: 64px;
+        /* Top bar */
+        .topbar {
+            height: 62px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid var(--border);
+            justify-content: space-between;
+            padding: 0 2rem;
+            background: var(--white);
+            border-bottom: 1px solid var(--line);
             flex-shrink: 0;
         }
 
-        .header-title {
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--text-main);
+        .topbar-breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.82rem;
+            color: var(--muted);
+            font-weight: 500;
         }
+        .topbar-breadcrumb b { color: var(--ink-2); font-weight: 700; }
 
-        .header-actions { display: flex; align-items: center; gap: 0.75rem; }
+        .topbar-right { display: flex; align-items: center; gap: 0.75rem; }
 
-        .header-link {
+        .topbar-btn {
             display: inline-flex;
             align-items: center;
             gap: 0.4rem;
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: var(--primary);
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--muted);
             text-decoration: none;
             padding: 0.4rem 0.9rem;
-            border: 1px solid var(--primary-light);
-            border-radius: 6px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--white);
             transition: all 0.2s;
         }
-        .header-link:hover { background: var(--primary-bg); }
+        .topbar-btn:hover {
+            border-color: var(--blue);
+            color: var(--blue);
+            background: var(--blue-soft);
+        }
 
-        .content { padding: 2rem; overflow-y: auto; flex: 1; }
+        .topbar-user {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--ink-2);
+        }
+        .topbar-avatar {
+            width: 30px;
+            height: 30px;
+            background: var(--blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            font-family: 'Outfit', sans-serif;
+        }
 
-        /* ─── PAGE TITLE ─── */
+        /* ═══════════════════════════════════════
+           CONTENT AREA
+        ═══════════════════════════════════════ */
+        .content-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem 2.5rem;
+        }
+        .content-area::-webkit-scrollbar { width: 4px; }
+        .content-area::-webkit-scrollbar-thumb { background: var(--line); border-radius: 10px; }
+
+        /* ═══════════════════════════════════════
+           PAGE HEADER
+        ═══════════════════════════════════════ */
         .page-header {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            animation: fadeUp 0.4s ease backwards;
         }
         .page-header h1 {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            color: var(--ink);
+            line-height: 1;
+        }
+        .page-header-sub {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-top: 0.3rem;
         }
 
-        /* ─── BUTTONS ─── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ═══════════════════════════════════════
+           BUTTONS
+        ═══════════════════════════════════════ */
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 0.4rem;
-            padding: 0.5rem 1.1rem;
+            padding: 0.6rem 1.25rem;
             font-size: 0.875rem;
-            font-weight: 600;
+            font-weight: 700;
             font-family: 'Inter', sans-serif;
             border: none;
-            border-radius: 8px;
+            border-radius: 10px;
             cursor: pointer;
             text-decoration: none;
-            transition: all 0.2s ease;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
             white-space: nowrap;
         }
-
-        /* Primary */
         .btn-primary, .btn:not([class*="btn-"]) {
-            background-color: var(--primary);
+            background: var(--blue);
             color: #fff;
+            box-shadow: 0 2px 8px rgba(37,99,235,0.25);
         }
         .btn-primary:hover, .btn:not([class*="btn-"]):hover {
-            background-color: var(--primary-dark);
-            color: #fff;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(37,99,235,0.3);
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37,99,235,0.3);
         }
-
-        /* Danger */
         .btn-danger {
-            background-color: var(--danger);
+            background: var(--danger);
             color: #fff;
         }
         .btn-danger:hover {
-            background-color: var(--danger-dark);
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(239,68,68,0.3);
+            background: #b91c1c;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(239,68,68,0.3);
         }
-
-        /* Warning */
         .btn-warning {
-            background-color: var(--warning);
+            background: var(--warning);
             color: #fff;
         }
         .btn-warning:hover {
-            background-color: var(--warning-dark);
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(245,158,11,0.3);
+            background: #d97706;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(245,158,11,0.3);
         }
-
-        /* Secondary / back button */
         .btn-secondary {
-            background-color: var(--bg);
-            color: var(--text-muted);
-            border: 1px solid var(--border);
+            background: var(--white);
+            color: var(--ink-2);
+            border: 1.5px solid var(--line);
         }
         .btn-secondary:hover {
-            background-color: var(--border);
-            color: var(--text-main);
+            border-color: var(--blue);
+            color: var(--blue);
+            background: var(--blue-soft);
         }
 
-        /* ─── CARD ─── */
+        /* ═══════════════════════════════════════
+           CARD
+        ═══════════════════════════════════════ */
         .card {
-            background: var(--surface);
-            border-radius: 12px;
+            background: var(--white);
+            border-radius: 16px;
             padding: 1.75rem;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+            border: 1px solid var(--line);
             margin-bottom: 1.5rem;
-            border: 1px solid var(--border);
+            animation: fadeUp 0.35s cubic-bezier(0.16,1,0.3,1) backwards;
         }
+        .card:nth-child(2) { animation-delay: 0.05s; }
+        .card:nth-child(3) { animation-delay: 0.1s; }
 
-        /* ─── TABLE ─── */
+        /* ═══════════════════════════════════════
+           TABLE
+        ═══════════════════════════════════════ */
         .table-wrapper {
-            background: var(--surface);
-            border-radius: 12px;
-            border: 1px solid var(--border);
+            background: var(--white);
+            border-radius: 14px;
+            border: 1px solid var(--line);
             overflow: hidden;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            animation: fadeUp 0.35s cubic-bezier(0.16,1,0.3,1) backwards;
         }
         table { width: 100%; border-collapse: collapse; }
         table th {
-            background-color: #f8fafc;
-            padding: 0.85rem 1.25rem;
+            padding: 1rem 1.5rem;
             text-align: left;
-            font-size: 0.78rem;
-            font-weight: 700;
+            font-size: 0.72rem;
+            font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-muted);
-            border-bottom: 1px solid var(--border);
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            background: #f8fafc;
+            border-bottom: 1px solid var(--line);
         }
         table td {
-            padding: 0.9rem 1.25rem;
-            border-bottom: 1px solid var(--border);
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #f1f5f9;
             font-size: 0.9rem;
+            font-weight: 500;
             vertical-align: middle;
+            color: var(--ink-2);
         }
         table tbody tr:last-child td { border-bottom: none; }
-        table tbody tr:hover { background-color: #f8fafc; }
+        table tbody tr { transition: background 0.15s; }
+        table tbody tr:hover { background: #fafbff; }
 
-        /* ─── FORMS ─── */
-        .form-group { margin-bottom: 1.25rem; }
+        /* ═══════════════════════════════════════
+           FORM
+        ═══════════════════════════════════════ */
+        .form-group { margin-bottom: 1.5rem; }
         .form-group label {
             display: block;
-            margin-bottom: 0.4rem;
+            margin-bottom: 0.45rem;
             font-size: 0.875rem;
-            font-weight: 600;
-            color: var(--text-main);
+            font-weight: 700;
+            color: var(--ink-2);
         }
         .form-control {
             width: 100%;
-            padding: 0.6rem 0.9rem;
-            border: 1px solid var(--border);
-            border-radius: 8px;
+            padding: 0.7rem 1rem;
+            border: 1.5px solid var(--line);
+            border-radius: 10px;
             font-size: 0.9rem;
             font-family: 'Inter', sans-serif;
-            color: var(--text-main);
-            background: #fff;
-            transition: border-color 0.2s, box-shadow 0.2s;
+            color: var(--ink-2);
+            background: var(--white);
+            transition: all 0.2s;
         }
         .form-control:focus {
             outline: none;
-            border-color: var(--primary-light);
-            box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px var(--blue-glow);
         }
         textarea.form-control { resize: vertical; min-height: 120px; }
 
-        /* ─── ALERTS ─── */
+        /* ═══════════════════════════════════════
+           ALERTS & MISC
+        ═══════════════════════════════════════ */
         .alert {
-            padding: 0.85rem 1.25rem;
-            border-radius: 8px;
+            padding: 0.9rem 1.25rem;
+            border-radius: 10px;
             margin-bottom: 1.25rem;
             font-size: 0.9rem;
-            font-weight: 500;
+            font-weight: 600;
             display: flex;
             align-items: center;
             gap: 0.5rem;
         }
-        .alert-success { background-color: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
-        .alert-danger  { background-color: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+        .alert-success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+        .alert-danger  { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
 
-        /* ─── ACTION BUTTONS in table ─── */
-        .action-group { display: flex; gap: 0.5rem; align-items: center; }
+        .action-group { display: flex; gap: 0.4rem; align-items: center; }
+
+        .card-header {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid var(--line);
+        }
     </style>
 </head>
 <body>
-    <div class="sidebar">
-        <div class="sidebar-header">
-            <div class="brand">🏛 Sirindu</div>
-            <div class="brand-sub">Panel Administrasi</div>
+
+    <!-- ═══ SIDEBAR ═══ -->
+    <aside class="sidebar">
+        <!-- Brand -->
+        <div class="sb-brand">
+            <div class="sb-brand-mark">🏛</div>
+            <div class="sb-brand-text">
+                <div class="sb-brand-name">Sirindu</div>
+                <div class="sb-brand-sub">Admin Panel</div>
+            </div>
         </div>
 
-        <div class="sidebar-nav">
-            <div class="sidebar-section-label">Menu Utama</div>
-            <ul class="sidebar-menu">
-                <li>
-                    <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-                        <svg class="menu-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-                        Dashboard
-                    </a>
-                </li>
-            </ul>
+        <!-- Navigation -->
+        <nav class="sb-nav">
+            <div class="sb-section">Menu Utama</div>
+            <a href="{{ route('admin.dashboard') }}"
+               class="sb-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
+                <svg class="sb-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                </svg>
+                <span class="sb-link-label">Dashboard</span>
+            </a>
 
-            <div class="sidebar-section-label">Kelola Konten</div>
-            <ul class="sidebar-menu">
-                <li>
-                    <a href="{{ route('admin.profiles.index') }}" class="{{ request()->routeIs('admin.profiles.*') ? 'active' : '' }}">
-                        <svg class="menu-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2z"/><path d="M12 8v4l3 3"/></svg>
-                        Profil Kelurahan
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ route('admin.officials.index') }}" class="{{ request()->routeIs('admin.officials.*') ? 'active' : '' }}">
-                        <svg class="menu-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-                        Perangkat Kelurahan
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ route('admin.lingkungan.index') }}" class="{{ request()->routeIs('admin.lingkungan.*') ? 'active' : '' }}">
-                        <svg class="menu-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                        Data Lingkungan
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ route('admin.potentials.index') }}" class="{{ request()->routeIs('admin.potentials.*') ? 'active' : '' }}">
-                        <svg class="menu-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                        Potensi & UMKM
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ route('admin.articles.index') }}" class="{{ request()->routeIs('admin.articles.*') ? 'active' : '' }}">
-                        <svg class="menu-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                        Berita & Kegiatan
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ route('admin.agendas.index') }}" class="{{ request()->routeIs('admin.agendas.*') ? 'active' : '' }}">
-                        <svg class="menu-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                        Agenda Kegiatan
-                    </a>
-                </li>
-            </ul>
-        </div>
+            <div class="sb-divider"></div>
+            <div class="sb-section">Kelola Konten</div>
 
-        <div class="sidebar-footer">
+            <a href="{{ route('admin.profiles.index') }}"
+               class="sb-link {{ request()->routeIs('admin.profiles.*') ? 'active' : '' }}">
+                <svg class="sb-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M19 21v-2a4 4 0 00-4-4H9a4 4 0 00-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span class="sb-link-label">Profil Kelurahan</span>
+            </a>
+
+            <a href="{{ route('admin.officials.index') }}"
+               class="sb-link {{ request()->routeIs('admin.officials.*') ? 'active' : '' }}">
+                <svg class="sb-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+                </svg>
+                <span class="sb-link-label">Perangkat Kelurahan</span>
+            </a>
+
+            <a href="{{ route('admin.lingkungan.index') }}"
+               class="sb-link {{ request()->routeIs('admin.lingkungan.*') ? 'active' : '' }}">
+                <svg class="sb-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+                <span class="sb-link-label">Data Lingkungan</span>
+            </a>
+
+            <a href="{{ route('admin.demographics.index') }}"
+               class="sb-link {{ request()->routeIs('admin.demographics.*') ? 'active' : '' }}">
+                <svg class="sb-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+                </svg>
+                <span class="sb-link-label">Data Demografi</span>
+            </a>
+
+            <a href="{{ route('admin.potentials.index') }}"
+               class="sb-link {{ request()->routeIs('admin.potentials.*') ? 'active' : '' }}">
+                <svg class="sb-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+                <span class="sb-link-label">Potensi & UMKM</span>
+            </a>
+
+            <div class="sb-divider"></div>
+            <div class="sb-section">Publikasi</div>
+
+            <a href="{{ route('admin.articles.index') }}"
+               class="sb-link {{ request()->routeIs('admin.articles.*') ? 'active' : '' }}">
+                <svg class="sb-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+                <span class="sb-link-label">Berita & Kegiatan</span>
+            </a>
+
+            <a href="{{ route('admin.agendas.index') }}"
+               class="sb-link {{ request()->routeIs('admin.agendas.*') ? 'active' : '' }}">
+                <svg class="sb-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="18" rx="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <span class="sb-link-label">Agenda Kegiatan</span>
+            </a>
+        </nav>
+
+        <!-- Footer -->
+        <div class="sb-footer">
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
-                <button type="submit" style="display:flex;align-items:center;gap:0.65rem;width:100%;padding:0.55rem 0.85rem;color:#f87171;background:none;border:none;border-radius:7px;font-size:0.85rem;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s;" onmouseover="this.style.background='rgba(239,68,68,0.1)'" onmouseout="this.style.background='none'">
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                <button type="submit" class="sb-logout">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
                     Keluar
                 </button>
             </form>
         </div>
-    </div>
+    </aside>
 
-    <div class="main-content">
-        <div class="header">
-            <div class="header-title">👋 Selamat datang, {{ Auth::user()->name }}</div>
-            <div class="header-actions">
-                <a href="{{ route('home') }}" target="_blank" class="header-link">
-                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    <!-- ═══ MAIN ═══ -->
+    <div class="shell">
+        <!-- Top bar -->
+        <div class="topbar">
+            <div class="topbar-breadcrumb">
+                Admin
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <polyline points="9 18 15 12 9 6"/>
+                </svg>
+                <b>{{ ucfirst(request()->segment(2) ?? 'Dashboard') }}</b>
+            </div>
+            <div class="topbar-right">
+                <a href="{{ route('home') }}" target="_blank" class="topbar-btn">
+                    <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>
+                        <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+                    </svg>
                     Lihat Website
                 </a>
+                <div class="topbar-user">
+                    <div class="topbar-avatar">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}</div>
+                    {{ Auth::user()->name }}
+                </div>
             </div>
         </div>
-        <div class="content">
+
+        <!-- Content -->
+        <div class="content-area">
             @yield('content')
         </div>
     </div>

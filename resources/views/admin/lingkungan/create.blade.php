@@ -44,9 +44,21 @@
         </div>
 
         <div class="form-group">
-            <label>Foto Lingkungan (Opsional)</label>
+            <label>Foto Lingkungan 1 (Opsional)</label>
             <input type="file" name="image" class="form-control" accept="image/*">
             @error('image')<span style="color: red; font-size: 0.8rem;">{{ $message }}</span>@enderror
+        </div>
+
+        <div class="form-group">
+            <label>Foto Lingkungan 2 (Opsional)</label>
+            <input type="file" name="image2" class="form-control" accept="image/*">
+            @error('image2')<span style="color: red; font-size: 0.8rem;">{{ $message }}</span>@enderror
+        </div>
+
+        <div class="form-group">
+            <label>Foto Lingkungan 3 (Opsional)</label>
+            <input type="file" name="image3" class="form-control" accept="image/*">
+            @error('image3')<span style="color: red; font-size: 0.8rem;">{{ $message }}</span>@enderror
         </div>
 
         <div style="margin-top: 2rem;">

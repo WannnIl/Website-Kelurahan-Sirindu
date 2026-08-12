@@ -35,4 +35,6 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::resource('articles', ArticleController::class);
     Route::resource('agendas', AgendaController::class);
     Route::resource('lingkungan', LingkunganController::class);
+    Route::get('demographics', [App\Http\Controllers\Admin\DemographicController::class, 'index'])->name('demographics.index');
+    Route::post('demographics', [App\Http\Controllers\Admin\DemographicController::class, 'update'])->name('demographics.update');
 });

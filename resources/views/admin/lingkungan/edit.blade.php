@@ -46,15 +46,39 @@
         </div>
 
         <div class="form-group">
-            <label>Foto Lingkungan (Opsional)</label>
+            <label>Foto Lingkungan 1 (Opsional)</label>
             @if($lingkungan->image)
                 <div style="margin-bottom: 0.5rem;">
-                    <img src="{{ asset('storage/' . $lingkungan->image) }}" alt="Foto Lingkungan" style="width: 200px; border-radius: 4px;">
+                    <img src="{{ asset('storage/' . $lingkungan->image) }}" alt="Foto Lingkungan 1" style="width: 200px; border-radius: 4px;">
                 </div>
             @endif
             <input type="file" name="image" class="form-control" accept="image/*">
-            <small style="color: #6b7280;">Kosongkan jika tidak ingin mengubah gambar.</small>
+            <small style="color: #6b7280;">Kosongkan jika tidak ingin mengubah gambar 1.</small>
             @error('image')<span style="color: red; font-size: 0.8rem;">{{ $message }}</span>@enderror
+        </div>
+
+        <div class="form-group">
+            <label>Foto Lingkungan 2 (Opsional)</label>
+            @if($lingkungan->image2)
+                <div style="margin-bottom: 0.5rem;">
+                    <img src="{{ asset('storage/' . $lingkungan->image2) }}" alt="Foto Lingkungan 2" style="width: 200px; border-radius: 4px;">
+                </div>
+            @endif
+            <input type="file" name="image2" class="form-control" accept="image/*">
+            <small style="color: #6b7280;">Kosongkan jika tidak ingin mengubah gambar 2.</small>
+            @error('image2')<span style="color: red; font-size: 0.8rem;">{{ $message }}</span>@enderror
+        </div>
+
+        <div class="form-group">
+            <label>Foto Lingkungan 3 (Opsional)</label>
+            @if($lingkungan->image3)
+                <div style="margin-bottom: 0.5rem;">
+                    <img src="{{ asset('storage/' . $lingkungan->image3) }}" alt="Foto Lingkungan 3" style="width: 200px; border-radius: 4px;">
+                </div>
+            @endif
+            <input type="file" name="image3" class="form-control" accept="image/*">
+            <small style="color: #6b7280;">Kosongkan jika tidak ingin mengubah gambar 3.</small>
+            @error('image3')<span style="color: red; font-size: 0.8rem;">{{ $message }}</span>@enderror
         </div>
 
         <div style="margin-top: 2rem;">

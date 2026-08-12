@@ -29,7 +29,7 @@ class DatabaseSeeder extends Seeder
         Profile::create([
             'title' => 'Sejarah Kelurahan Sirindu',
             'type' => 'history',
-            'content' => 'Kelurahan Sirindu adalah kelurahan yang asri dan damai. Berdiri sejak puluhan tahun lalu, kelurahan ini terus berkembang menjadi pusat kegiatan masyarakat yang harmonis dan berbudaya.'
+            'content' => '<p>Kelurahan Sirindu resmi terbentuk pada tahun 1986 setelah mengalami perubahan status dari desa menjadi kelurahan. Awal roda pemerintahan kelurahan dipimpin oleh <strong>Bapak Saparuddin</strong> sebagai Pelaksana Tugas (Plt.) yang kemudian menjadi pejabat definitif, meletakkan fondasi awal pembangunan hingga dilanjutkan oleh para pejabat berikutnya sampai sekarang.</p><p>Asal-usul nama <strong>Sirindu</strong> berakar dari cerita turun-temurun tentang pendatang yang berkunjung. Konon, siapa pun yang meminum air atau bermalam di wilayah ini akan merasakan kenyamanan yang membuat mereka rindu untuk kembali. Nilai filosofis ini menggambarkan karakter asli masyarakat Sirindu yang dikenal <strong>ramah, terbuka, dan senang menyambut tamu</strong>.</p>'
         ]);
 
         Profile::create([

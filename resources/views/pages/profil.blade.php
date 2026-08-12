@@ -8,7 +8,7 @@
     /* Full Width Hero Section */
     .page-hero {
         height: 50vh;
-        min-height: 400px;
+        min-height: 500px;
         background-image: url('{{ asset('images/home/slide1.jpg') }}'); /* Ganti dengan gambar profil jika ada */
         background-size: cover;
         background-position: center;
@@ -16,9 +16,9 @@
         display: flex;
         flex-direction: column;
         align-items: center;
+        align-items: center;
         justify-content: center;
         text-align: center;
-        margin-top: -80px; /* Pull up to cover transparent navbar */
         margin-bottom: 5rem;
     }
     
@@ -305,6 +305,7 @@
     }
 </style>
 
+<div style="overflow-x: hidden; width: 100%; margin-top: -80px;">
 <!-- Full Width Hero Background -->
 <div class="page-hero">
     <div class="page-hero-content">
@@ -410,5 +411,6 @@
     </div>
     @endif
 
+</div>
 </div>
 @endsection

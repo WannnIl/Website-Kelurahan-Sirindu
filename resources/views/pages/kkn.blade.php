@@ -8,10 +8,11 @@
     /* Full Width Hero Section */
     .page-hero {
         height: 50vh;
-        min-height: 400px;
-        background-image: url('{{ asset('images/home/slide2.jpg') }}'); /* Ganti dengan foto bersama KKN jika ada */
-        background-size: cover;
-        background-position: center;
+        min-height: 500px;
+        background-image: url('{{ asset('images/kkn/Profil Mahasiswa KKN.png') }}'), radial-gradient(circle at 70% 30%, #1e40af 0%, #0f172a 45%, #020617 100%);
+        background-size: 65% auto, cover;
+        background-repeat: no-repeat, no-repeat;
+        background-position: center, center;
         position: relative;
         display: flex;
         flex-direction: column;
@@ -113,83 +114,149 @@
     /* Tim Mahasiswa Section */
     .mahasiswa-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 2rem;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 2.5rem;
         margin-bottom: 4rem;
     }
 
     .mahasiswa-card {
-        background: rgba(255, 255, 255, 0.35);
-        backdrop-filter: blur(24px) saturate(180%);
-        -webkit-backdrop-filter: blur(24px) saturate(180%);
-        border: 1px solid rgba(255, 255, 255, 0.5);
+        background: #ffffff;
         border-radius: 24px;
-        padding: 2rem;
-        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07), inset 0 0 0 1px rgba(255, 255, 255, 0.4);
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-        text-align: center;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+        overflow: hidden;
+        transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        cursor: pointer;
+        border: 1px solid rgba(0,0,0,0.02);
     }
 
     .mahasiswa-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
-        background: rgba(255, 255, 255, 0.45);
+        transform: translateY(-12px);
+        box-shadow: 0 25px 50px rgba(0,0,0,0.12);
+    }
+
+    .kkn-image-wrapper {
+        position: relative;
+        width: 100%;
+        height: 380px;
+        overflow: hidden;
     }
 
     .mahasiswa-photo {
-        width: 140px;
-        height: 140px;
-        border-radius: 50%;
+        width: 100%;
+        height: 100%;
         object-fit: cover;
-        margin: 0 auto 1.5rem auto;
-        border: 4px solid rgba(255, 255, 255, 0.8);
-        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-        background-color: #e2e8f0;
+        object-position: center top;
+        transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .mahasiswa-card:hover .mahasiswa-photo {
+        transform: scale(1.08);
+    }
+
+    .kkn-image-overlay {
+        position: absolute;
+        bottom: 0; left: 0; right: 0;
+        height: 65%;
+        background: linear-gradient(to top, rgba(15,23,42,0.95) 0%, rgba(15,23,42,0.7) 40%, rgba(15,23,42,0) 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 2rem;
+        z-index: 2;
+    }
+
+    .mahasiswa-divisi {
+        align-self: flex-start;
+        background: var(--primary);
+        color: white;
+        padding: 0.4rem 1.2rem;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 0.75rem;
+        box-shadow: 0 4px 15px rgba(37,99,235,0.4);
+        transform: translateY(10px);
+        opacity: 0.9;
+        transition: all 0.4s ease;
+    }
+
+    .mahasiswa-card:hover .mahasiswa-divisi {
+        transform: translateY(0);
+        opacity: 1;
     }
 
     .mahasiswa-name {
-        font-size: 1.25rem;
-        font-weight: 700;
-        color: var(--text-main);
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: white;
         margin-bottom: 0.25rem;
+        line-height: 1.2;
+        letter-spacing: -0.5px;
     }
 
     .mahasiswa-nim {
         font-size: 0.9rem;
-        color: var(--primary);
-        font-weight: 600;
-        margin-bottom: 0.25rem;
-    }
-
-    .mahasiswa-prodi {
-        font-size: 0.95rem;
-        color: var(--text-light);
-        margin-bottom: 0.75rem;
-    }
-
-    .mahasiswa-divisi {
-        display: inline-block;
-        background: var(--primary);
-        color: white;
-        padding: 0.25rem 0.75rem;
-        border-radius: 99px;
-        font-size: 0.8rem;
-        font-weight: 600;
-        margin-bottom: 1.5rem;
-        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
-    }
-
-    .proker-individu-badge {
-        display: inline-block;
-        background: rgba(239, 246, 255, 0.7);
-        color: var(--primary-dark);
-        padding: 0.4rem 1rem;
-        border-radius: 99px;
-        font-size: 0.85rem;
-        font-weight: 600;
-        border: 1px solid rgba(191, 219, 254, 0.5);
+        color: #cbd5e1;
+        font-weight: 500;
+        letter-spacing: 0.5px;
     }
     
+    .mahasiswa-content {
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        background: #ffffff;
+        position: relative;
+        z-index: 3;
+    }
+
+    .proker-label {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: #64748b;
+        font-weight: 800;
+        margin-bottom: 0.5rem;
+    }
+
+    .proker-title {
+        font-size: 1.15rem;
+        color: #0f172a;
+        font-weight: 800;
+        line-height: 1.5;
+        margin-bottom: 1.5rem;
+    }
+
+    .btn-detail-proker {
+        margin-top: auto;
+        background: transparent;
+        color: var(--primary);
+        padding: 0;
+        border: none;
+        font-size: 0.95rem;
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: gap 0.3s ease;
+    }
+
+    .btn-detail-proker svg {
+        transition: transform 0.3s ease;
+    }
+
+    .mahasiswa-card:hover .btn-detail-proker {
+        gap: 1rem;
+        color: var(--primary-dark);
+    }
+
     /* Proker Modal Styles */
     .modal-overlay {
         position: fixed;
@@ -296,27 +363,84 @@
         font-size: 1.05rem;
     }
 
-    .btn-detail-proker {
-        background: var(--primary);
-        color: white;
-        border: none;
-        padding: 0.6rem 1.5rem;
-        border-radius: 99px;
-        font-size: 0.9rem;
-        font-weight: 600;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        margin-top: 1.5rem;
+    /* ── Social Media Bar (below card) ── */
+    .sosmed-bar {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 1.25rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid #f1f5f9;
+        align-items: center;
+    }
+    .sosmed-label {
+        font-size: 0.68rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #94a3b8;
+        margin-right: 0.25rem;
+    }
+    .sosmed-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        color: #64748b;
+        text-decoration: none;
+        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        flex-shrink: 0;
+    }
+    .sosmed-btn:hover { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0,0,0,0.1); }
+    .sosmed-btn.ig:hover { background:#e1306c; border-color:#e1306c; color:#fff; }
+    .sosmed-btn.li:hover { background:#0077b5; border-color:#0077b5; color:#fff; }
+    .sosmed-btn.gh:hover { background:#0d1117; border-color:#0d1117; color:#fff; }
+    .sosmed-btn.tt:hover { background:#010101; border-color:#010101; color:#fff; }
+    .sosmed-btn.tw:hover { background:#1da1f2; border-color:#1da1f2; color:#fff; }
+
+
+    /* ── KKN Hero Social Media ── */
+    .hero-socials {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        margin-top: 2rem;
+        flex-wrap: wrap;
+    }
+    .hero-socials-label {
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: rgba(255,255,255,0.5);
+        margin-right: 0.25rem;
+    }
+    .hero-social-btn {
         display: inline-flex;
         align-items: center;
         gap: 0.5rem;
-        box-shadow: 0 4px 10px rgba(37,99,235,0.2);
+        padding: 0.55rem 1.1rem;
+        background: rgba(255,255,255,0.12);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.25);
+        border-radius: 50px;
+        color: #fff;
+        text-decoration: none;
+        font-size: 0.82rem;
+        font-weight: 700;
+        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        letter-spacing: 0.2px;
     }
-    
-    .btn-detail-proker:hover {
-        background: var(--primary-dark);
-        transform: translateY(-2px);
-        box-shadow: 0 6px 15px rgba(37,99,235,0.3);
+    .hero-social-btn:hover {
+        background: rgba(255,255,255,0.25);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        color: #fff;
     }
 
 </style>
@@ -328,6 +452,17 @@
     <div class="page-hero-content">
         <h1>Mahasiswa KKN</h1>
         <p>Informasi Program Kerja Utama dan Program Kerja Individu dari Tim Mahasiswa Kuliah Kerja Nyata Tematik (KKN-T) Gelombang 116 Universitas Hasanuddin di Kelurahan Sirindu.</p>
+        <div class="hero-socials">
+            <span class="hero-socials-label">Ikuti Kami :</span>
+            <a href="https://www.instagram.com/kknt116_sirindu/" target="_blank" class="hero-social-btn" title="Instagram">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                Instagram
+            </a>
+            <a href="https://www.tiktok.com/@kknt116_sirindu" target="_blank" class="hero-social-btn" title="TikTok">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.2 8.2 0 004.78 1.52V6.75a4.85 4.85 0 01-1.01-.06z"/></svg>
+                TikTok
+            </a>
+        </div>
     </div>
 </div>
 
@@ -362,116 +497,181 @@
             
             <!-- Mahasiswa 1 -->
             <div class="mahasiswa-card" data-aos="fade-up" data-aos-delay="100">
-                <!-- Gunakan gambar default atau ganti dengan link foto asli -->
-                <img src="{{ asset('images/kkn/Alif.JPG') }}" alt="Foto Koordinator" class="mahasiswa-photo">
-                <h3 class="mahasiswa-name">Muhammad Alif Anshar</h3>
-                <div class="mahasiswa-nim">NIM: D121231097</div>
-                <div class="mahasiswa-prodi">Prodi: Teknik Informatika</div>
-                <div class="mahasiswa-divisi">Koordinator</div>
-                
-                <div class="proker-individu-badge">Proker Individu</div>
-                <h4 class="proker-title" style="font-size: 1.05rem; color: var(--primary-dark); font-weight: 700; margin-bottom: 0.5rem; line-height: 1.3;">Digitalisasi Pelayanan Kelurahan</h4>
-                <button class="btn-detail-proker" onclick="openProkerModal(this)">
-                    Lihat Detail
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
-                </button>
-                <div class="proker-desc-hidden" style="display: none;">
-                    <p>Pembuatan sistem informasi desa untuk mendigitalisasi layanan administrasi persuratan bagi warga, sehingga pelayanan kelurahan menjadi lebih cepat, efisien, dan transparan.</p>
+                <div class="kkn-image-wrapper">
+                    <img src="{{ asset('images/kkn/Alif.JPG') }}" alt="Foto Koordinator" class="mahasiswa-photo">
+                    <div class="kkn-image-overlay">
+                        <div class="mahasiswa-divisi">Koordinator</div>
+                        <h3 class="mahasiswa-name">Muhammad Alif Anshar</h3>
+                        <div class="mahasiswa-nim">D121231097 &bull; Teknik Informatika</div>
+
+                    </div>
+                </div>
+                <div class="mahasiswa-content">
+                    <div class="proker-label">Program Kerja Individu</div>
+                    <h4 class="proker-title">Digitalisasi Pelayanan Kelurahan</h4>
+                    <button class="btn-detail-proker" onclick="openProkerModal(this)">
+                        Lihat Detail
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
+                    </button>
+                    <div class="proker-desc-hidden" style="display: none;">
+                        <p>Pembuatan sistem informasi desa untuk mendigitalisasi layanan administrasi persuratan bagi warga, sehingga pelayanan kelurahan menjadi lebih cepat, efisien, dan transparan.</p>
+                    </div>
+                    <div class="sosmed-bar">
+                        <span class="sosmed-label">Sosial</span>
+                        <a href="https://www.instagram.com/_alf44_/" target="_blank" class="sosmed-btn ig" title="Instagram"><svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                        <a href="https://github.com/alifanshar" target="_blank" class="sosmed-btn gh" title="GitHub"><svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+                        <a href="https://www.linkedin.com/in/muhammadalifanshar/" target="_blank" class="sosmed-btn li" title="LinkedIn"><svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                    </div>
                 </div>
             </div>
 
             <!-- Mahasiswa 2 -->
             <div class="mahasiswa-card" data-aos="fade-up" data-aos-delay="200">
-                <img src="{{ asset('images/kkn/Tiara.JPG') }}" alt="Foto Anggota" class="mahasiswa-photo">
-                <h3 class="mahasiswa-name">Mutiara Putri Nirmala</h3>
-                <div class="mahasiswa-nim">NIM: B011231288</div>
-                <div class="mahasiswa-prodi">Prodi: Ilmu Hukum</div>
-                <div class="mahasiswa-divisi">Sekretaris</div>
-                
-                <div class="proker-individu-badge">Proker Individu</div>
-                <h4 class="proker-title" style="font-size: 1.05rem; color: var(--primary-dark); font-weight: 700; margin-bottom: 0.5rem; line-height: 1.3;">Penyuluhan Hukum Kesadaran PBB</h4>
-                <button class="btn-detail-proker" onclick="openProkerModal(this)">
-                    Lihat Detail
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
-                </button>
-                <div class="proker-desc-hidden" style="display: none;">
-                    <p>Memberikan edukasi kepada masyarakat mengenai pentingnya taat membayar Pajak Bumi dan Bangunan (PBB) beserta implikasi hukumnya untuk menunjang pembangunan kelurahan.</p>
+                <div class="kkn-image-wrapper">
+                    <img src="{{ asset('images/kkn/Tiara.JPG') }}" alt="Foto Anggota" class="mahasiswa-photo">
+                    <div class="kkn-image-overlay">
+                        <div class="mahasiswa-divisi">Sekretaris</div>
+                        <h3 class="mahasiswa-name">Mutiara Putri Nirmala</h3>
+                        <div class="mahasiswa-nim">B011231288 &bull; Ilmu Hukum</div>
+
+                    </div>
+                </div>
+                <div class="mahasiswa-content">
+                    <div class="proker-label">Program Kerja Individu</div>
+                    <h4 class="proker-title">Penyuluhan Hukum Kesadaran PBB</h4>
+                    <button class="btn-detail-proker" onclick="openProkerModal(this)">
+                        Lihat Detail
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
+                    </button>
+                    <div class="proker-desc-hidden" style="display: none;">
+                        <p>Memberikan edukasi kepada masyarakat mengenai pentingnya taat membayar Pajak Bumi dan Bangunan (PBB) beserta implikasi hukumnya untuk menunjang pembangunan kelurahan.</p>
+                    </div>
+                    <div class="sosmed-bar">
+                        <span class="sosmed-label">Sosial</span>
+                        <a href="https://www.instagram.com/mutiaraa.ptriii/" target="_blank" class="sosmed-btn ig" title="Instagram"><svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                        <a href="#" target="_blank" class="sosmed-btn tt" title="TikTok"><svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.2 8.2 0 004.78 1.52V6.75a4.85 4.85 0 01-1.01-.06z"/></svg></a>
+                        <a href="https://www.linkedin.com/in/mutiara-putri-nirmala-234119337/" target="_blank" class="sosmed-btn li" title="LinkedIn"><svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                    </div>
                 </div>
             </div>
 
             <!-- Mahasiswa 3 -->
             <div class="mahasiswa-card" data-aos="fade-up" data-aos-delay="300">
-                <img src="{{ asset('images/kkn/Rini.JPG') }}" alt="Foto Anggota" class="mahasiswa-photo">
-                <h3 class="mahasiswa-name">Rini Astuti</h3>
-                <div class="mahasiswa-nim">NIM: F061231059</div>
-                <div class="mahasiswa-prodi">Prodi: Ilmu Sejarah</div>
-                <div class="mahasiswa-divisi">Bendahara</div>
-                
-                <div class="proker-individu-badge">Proker Individu</div>
-                <h4 class="proker-title" style="font-size: 1.05rem; color: var(--primary-dark); font-weight: 700; margin-bottom: 0.5rem; line-height: 1.3;">Pengarsipan Dokumen Sejarah Desa</h4>
-                <button class="btn-detail-proker" onclick="openProkerModal(this)">
-                    Lihat Detail
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
-                </button>
-                <div class="proker-desc-hidden" style="display: none;">
-                    <p>Mengumpulkan dan mendigitalisasi arsip-arsip sejarah pembentukan Kelurahan Sirindu agar memori kolektif masyarakat tetap terjaga untuk generasi mendatang.</p>
+                <div class="kkn-image-wrapper">
+                    <img src="{{ asset('images/kkn/Rini.JPG') }}" alt="Foto Anggota" class="mahasiswa-photo">
+                    <div class="kkn-image-overlay">
+                        <div class="mahasiswa-divisi">Bendahara</div>
+                        <h3 class="mahasiswa-name">Rini Astuti</h3>
+                        <div class="mahasiswa-nim">F061231059 &bull; Ilmu Sejarah</div>
+
+                    </div>
+                </div>
+                <div class="mahasiswa-content">
+                    <div class="proker-label">Program Kerja Individu</div>
+                    <h4 class="proker-title">Pengarsipan Dokumen Sejarah Desa</h4>
+                    <button class="btn-detail-proker" onclick="openProkerModal(this)">
+                        Lihat Detail
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
+                    </button>
+                    <div class="proker-desc-hidden" style="display: none;">
+                        <p>Mengumpulkan dan mendigitalisasi arsip-arsip sejarah pembentukan Kelurahan Sirindu agar memori kolektif masyarakat tetap terjaga untuk generasi mendatang.</p>
+                    </div>
+                    <div class="sosmed-bar">
+                        <span class="sosmed-label">Sosial</span>
+                        <a href="https://www.instagram.com/rini_astuti13/" target="_blank" class="sosmed-btn ig" title="Instagram"><svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                        <a href="#" target="_blank" class="sosmed-btn tt" title="TikTok"><svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.2 8.2 0 004.78 1.52V6.75a4.85 4.85 0 01-1.01-.06z"/></svg></a>
+                        <a href="https://linkedin.com/in/" target="_blank" class="sosmed-btn li" title="LinkedIn"><svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                    </div>
                 </div>
             </div>
 
             <!-- Mahasiswa 6 -->
-            <div class="mahasiswa-card" data-aos="fade-up" data-aos-delay="600">
-                <img src="{{ asset('images/kkn/Citra.JPG') }}" alt="Foto Anggota" class="mahasiswa-photo">
-                <h3 class="mahasiswa-name">Citra Fikriah Jamal</h3>
-                <div class="mahasiswa-nim">NIM: H021231010</div>
-                <div class="mahasiswa-prodi">Prodi: Fisika</div>
-                <div class="mahasiswa-divisi">Humas & Acara</div>
-                
-                <div class="proker-individu-badge">Proker Individu</div>
-                <h4 class="proker-title" style="font-size: 1.05rem; color: var(--primary-dark); font-weight: 700; margin-bottom: 0.5rem; line-height: 1.3;">Sistem Filtrasi Air Bersih</h4>
-                <button class="btn-detail-proker" onclick="openProkerModal(this)">
-                    Lihat Detail
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
-                </button>
-                <div class="proker-desc-hidden" style="display: none;">
-                    <p>Penerapan alat filtrasi air bersih sederhana berbasis material lokal untuk meningkatkan kualitas air tanah yang digunakan warga dalam kehidupan sehari-hari.</p>
+            <div class="mahasiswa-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="kkn-image-wrapper">
+                    <img src="{{ asset('images/kkn/Citra.JPG') }}" alt="Foto Anggota" class="mahasiswa-photo">
+                    <div class="kkn-image-overlay">
+                        <div class="mahasiswa-divisi">Humas & Acara</div>
+                        <h3 class="mahasiswa-name">Citra Fikriah Jamal</h3>
+                        <div class="mahasiswa-nim">H021231010 &bull; Fisika</div>
+
+                    </div>
+                </div>
+                <div class="mahasiswa-content">
+                    <div class="proker-label">Program Kerja Individu</div>
+                    <h4 class="proker-title">Sistem Filtrasi Air Bersih</h4>
+                    <button class="btn-detail-proker" onclick="openProkerModal(this)">
+                        Lihat Detail
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
+                    </button>
+                    <div class="proker-desc-hidden" style="display: none;">
+                        <p>Penerapan alat filtrasi air bersih sederhana berbasis material lokal untuk meningkatkan kualitas air tanah yang digunakan warga dalam kehidupan sehari-hari.</p>
+                    </div>
+                    <div class="sosmed-bar">
+                        <span class="sosmed-label">Sosial</span>
+                        <a href="https://www.instagram.com/ctrafkrh/" target="_blank" class="sosmed-btn ig" title="Instagram"><svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                        <a href="#" target="_blank" class="sosmed-btn tt" title="TikTok"><svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.2 8.2 0 004.78 1.52V6.75a4.85 4.85 0 01-1.01-.06z"/></svg></a>
+                        <a href="https://www.linkedin.com/in/citra-fikriah-jamal-131672319/" target="_blank" class="sosmed-btn li" title="LinkedIn"><svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                    </div>
                 </div>
             </div>
 
             <!-- Mahasiswa 5 -->
             <div class="mahasiswa-card" data-aos="fade-up" data-aos-delay="500">
-                <img src="{{ asset('images/kkn/Ilham.JPG') }}" alt="Foto Anggota" class="mahasiswa-photo">
-                <h3 class="mahasiswa-name">Ilham Kurniawan</h3>
-                <div class="mahasiswa-nim">NIM: H071231024</div>
-                <div class="mahasiswa-prodi">Prodi: Sistem Informasi</div>
-                <div class="mahasiswa-divisi">PDD</div>
-                
-                <div class="proker-individu-badge">Proker Individu</div>
-                <h4 class="proker-title" style="font-size: 1.05rem; color: var(--primary-dark); font-weight: 700; margin-bottom: 0.5rem; line-height: 1.3;">Pemetaan Potensi UMKM Web</h4>
-                <button class="btn-detail-proker" onclick="openProkerModal(this)">
-                    Lihat Detail
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
-                </button>
-                <div class="proker-desc-hidden" style="display: none;">
-                    <p>Membangun direktori digital untuk memetakan seluruh potensi UMKM dan sumber daya alam di kelurahan agar dapat diakses luas oleh publik.</p>
+                <div class="kkn-image-wrapper">
+                    <img src="{{ asset('images/kkn/Ilham.JPG') }}" alt="Foto Anggota" class="mahasiswa-photo">
+                    <div class="kkn-image-overlay">
+                        <div class="mahasiswa-divisi">PDD</div>
+                        <h3 class="mahasiswa-name">Ilham Kurniawan</h3>
+                        <div class="mahasiswa-nim">H071231024 &bull; Sistem Informasi</div>
+
+                    </div>
+                </div>
+                <div class="mahasiswa-content">
+                    <div class="proker-label">Program Kerja Individu</div>
+                    <h4 class="proker-title">Pemetaan Potensi UMKM Web</h4>
+                    <button class="btn-detail-proker" onclick="openProkerModal(this)">
+                        Lihat Detail
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
+                    </button>
+                    <div class="proker-desc-hidden" style="display: none;">
+                        <p>Membangun direktori digital untuk memetakan seluruh potensi UMKM dan sumber daya alam di kelurahan agar dapat diakses luas oleh publik.</p>
+                    </div>
+                    <div class="sosmed-bar">
+                        <span class="sosmed-label">Sosial</span>
+                        <a href="https://www.instagram.com/wannn_il/" target="_blank" class="sosmed-btn ig" title="Instagram"><svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                        <a href="https://github.com/WannnIl" target="_blank" class="sosmed-btn gh" title="GitHub"><svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+                        <a href="https://www.linkedin.com/in/ilham-kurniawan-a93b30304/" target="_blank" class="sosmed-btn li" title="LinkedIn"><svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                    </div>
                 </div>
             </div>
 
             <!-- Mahasiswa 7 -->
-            <div class="mahasiswa-card" data-aos="fade-up" data-aos-delay="700">
-                <img src="{{ asset('images/kkn/Nanda.JPG') }}" alt="Foto Anggota" class="mahasiswa-photo">
-                <h3 class="mahasiswa-name">Nanda Nurwalida Putri</h3>
-                <div class="mahasiswa-nim">NIM: E071231009</div>
-                <div class="mahasiswa-prodi">Prodi: Antropologi</div>
-                <div class="mahasiswa-divisi">Humas & Acara</div>
-                
-                <div class="proker-individu-badge">Proker Individu</div>
-                <h4 class="proker-title" style="font-size: 1.05rem; color: var(--primary-dark); font-weight: 700; margin-bottom: 0.5rem; line-height: 1.3;">Pelestarian Budaya Lokal</h4>
-                <button class="btn-detail-proker" onclick="openProkerModal(this)">
-                    Lihat Detail
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
-                </button>
-                <div class="proker-desc-hidden" style="display: none;">
-                    <p>Melakukan riset partisipatif dan pendampingan terhadap tokoh adat dalam melestarikan tradisi lisan dan kearifan lokal gotong royong warga.</p>
+            <div class="mahasiswa-card" data-aos="fade-up" data-aos-delay="600">
+                <div class="kkn-image-wrapper">
+                    <img src="{{ asset('images/kkn/Nanda.JPG') }}" alt="Foto Anggota" class="mahasiswa-photo">
+                    <div class="kkn-image-overlay">
+                        <div class="mahasiswa-divisi">Humas & Acara</div>
+                        <h3 class="mahasiswa-name">Nanda Nurwalida Putri</h3>
+                        <div class="mahasiswa-nim">E071231009 &bull; Antropologi</div>
+
+                    </div>
+                </div>
+                <div class="mahasiswa-content">
+                    <div class="proker-label">Program Kerja Individu</div>
+                    <h4 class="proker-title">Pelestarian Budaya Lokal</h4>
+                    <button class="btn-detail-proker" onclick="openProkerModal(this)">
+                        Lihat Detail
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
+                    </button>
+                    <div class="proker-desc-hidden" style="display: none;">
+                        <p>Melakukan riset partisipatif dan pendampingan terhadap tokoh adat dalam melestarikan tradisi lisan dan kearifan lokal gotong royong warga.</p>
+                    </div>
+                    <div class="sosmed-bar">
+                        <span class="sosmed-label">Sosial</span>
+                        <a href="https://www.instagram.com/nndaputryy_/" target="_blank" class="sosmed-btn ig" title="Instagram"><svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                        <a href="https://www.tiktok.com/@nawwwppppp" target="_blank" class="sosmed-btn tt" title="TikTok"><svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.2 8.2 0 004.78 1.52V6.75a4.85 4.85 0 01-1.01-.06z"/></svg></a>
+                        <a href="https://www.linkedin.com/in/nanda-nurwalida-putri-34b4a2429/" target="_blank" class="sosmed-btn li" title="LinkedIn"><svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                    </div>
                 </div>
             </div>
 

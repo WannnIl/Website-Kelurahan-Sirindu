@@ -29,12 +29,20 @@ class LingkunganController extends Controller
             'livelihood' => 'nullable|string|max:255',
             'description' => 'nullable|string',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:20480',
+            'image2' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:20480',
+            'image3' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:20480',
         ]);
 
-        $data = $request->except('image');
+        $data = $request->except(['image', 'image2', 'image3']);
 
         if ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('lingkungan', 'public');
+        }
+        if ($request->hasFile('image2')) {
+            $data['image2'] = $request->file('image2')->store('lingkungan', 'public');
+        }
+        if ($request->hasFile('image3')) {
+            $data['image3'] = $request->file('image3')->store('lingkungan', 'public');
         }
 
         Lingkungan::create($data);
@@ -56,15 +64,29 @@ class LingkunganController extends Controller
             'livelihood' => 'nullable|string|max:255',
             'description' => 'nullable|string',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:20480',
+            'image2' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:20480',
+            'image3' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:20480',
         ]);
 
-        $data = $request->except('image');
+        $data = $request->except(['image', 'image2', 'image3']);
 
         if ($request->hasFile('image')) {
             if ($lingkungan->image) {
                 Storage::disk('public')->delete($lingkungan->image);
             }
             $data['image'] = $request->file('image')->store('lingkungan', 'public');
+        }
+        if ($request->hasFile('image2')) {
+            if ($lingkungan->image2) {
+                Storage::disk('public')->delete($lingkungan->image2);
+            }
+            $data['image2'] = $request->file('image2')->store('lingkungan', 'public');
+        }
+        if ($request->hasFile('image3')) {
+            if ($lingkungan->image3) {
+                Storage::disk('public')->delete($lingkungan->image3);
+            }
+            $data['image3'] = $request->file('image3')->store('lingkungan', 'public');
         }
 
         $lingkungan->update($data);
@@ -76,6 +98,12 @@ class LingkunganController extends Controller
     {
         if ($lingkungan->image) {
             Storage::disk('public')->delete($lingkungan->image);
+        }
+        if ($lingkungan->image2) {
+            Storage::disk('public')->delete($lingkungan->image2);
+        }
+        if ($lingkungan->image3) {
+            Storage::disk('public')->delete($lingkungan->image3);
         }
         $lingkungan->delete();
 
