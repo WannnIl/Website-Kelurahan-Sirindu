@@ -60,7 +60,7 @@ class ProfileController extends Controller
             'content' => 'required|string',
         ]);
         $profile->update($data);
-        return redirect()->route('admin.profiles.index')->with('success', 'Profil berhasil diperbarui');
+        return redirect()->back()->with('success', 'Profil berhasil diperbarui');
     }
 
     /**

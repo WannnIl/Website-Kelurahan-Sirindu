@@ -65,7 +65,7 @@ class ArticleController extends Controller
         }
 
         $article->update($data);
-        return redirect()->route('admin.articles.index')->with('success', 'Berita berhasil diperbarui');
+        return redirect()->back()->with('success', 'Berita berhasil diperbarui');
     }
 
     public function destroy(string $id)

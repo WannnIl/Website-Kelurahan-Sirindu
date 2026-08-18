@@ -52,7 +52,7 @@
                             <div class="lingkungan-placeholder">
                                 <div class="placeholder-bg"></div>
                                 <span class="placeholder-letter">{{ substr($lingkungan->name, 0, 1) }}</span>
-                                <svg class="placeholder-icon" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                <svg class="placeholder-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                             </div>
                         @endif
                     </div>
@@ -69,7 +69,7 @@
                         <div class="l-stats-grid">
                             <div class="l-stat-item">
                                 <div class="l-stat-icon">
-                                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                                 </div>
                                 <div>
                                     <span class="l-stat-label">Luas Wilayah</span>
@@ -79,7 +79,7 @@
                             
                             <div class="l-stat-item">
                                 <div class="l-stat-icon">
-                                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                                 </div>
                                 <div>
                                     <span class="l-stat-label">Mata Pencaharian Utama</span>
@@ -92,7 +92,7 @@
                         <div class="l-population-box">
                             <div class="pop-header">
                                 <div style="display:flex; align-items:center; gap:0.5rem;">
-                                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
                                     <span>Total Populasi</span>
                                 </div>
                                 <strong class="pop-number">{{ $lingkungan->population ?: '-' }}</strong>
@@ -109,7 +109,7 @@
                 </div>
             @empty
                 <div style="text-align: center; padding: 5rem 0; color: var(--text-light);">
-                    <svg width="64" height="64" fill="none" stroke="currentColor" stroke-width="1" style="margin: 0 auto 1.5rem; opacity: 0.5;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path></svg>
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 1.5rem; opacity: 0.5;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path></svg>
                     <h3 style="font-size: 1.5rem; color: var(--text-main);">Data Lingkungan Belum Tersedia</h3>
                     <p>Silakan tambahkan data lingkungan melalui panel admin.</p>
                 </div>

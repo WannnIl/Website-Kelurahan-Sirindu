@@ -51,7 +51,7 @@ class AgendaController extends Controller
         ]);
 
         $agenda->update($data);
-        return redirect()->route('admin.agendas.index')->with('success', 'Agenda berhasil diperbarui');
+        return redirect()->back()->with('success', 'Agenda berhasil diperbarui');
     }
 
     public function destroy(string $id)

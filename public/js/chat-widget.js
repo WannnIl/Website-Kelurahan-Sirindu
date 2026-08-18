@@ -1,6 +1,6 @@
 (function () {
   // ⚠️ GANTI dengan URL backend Vercel kamu
-  const BACKEND_URL = "/api/chat";
+  const BACKEND_URL = "https://chatbot-ai-sirindu.vercel.app/api/chat";
 
   // Buat sessionId unik yang bertahan selama tab browser terbuka
   const sessionId =

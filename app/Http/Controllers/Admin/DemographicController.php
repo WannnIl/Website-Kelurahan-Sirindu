@@ -34,6 +34,6 @@ class DemographicController extends Controller
             Demographic::create($request->all());
         }
 
-        return redirect()->route('admin.demographics.index')->with('success', 'Data demografi berhasil diperbarui.');
+        return redirect()->back()->with('success', 'Data demografi berhasil diperbarui.');
     }
 }

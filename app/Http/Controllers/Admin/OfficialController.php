@@ -62,7 +62,7 @@ class OfficialController extends Controller
         }
 
         $official->update($data);
-        return redirect()->route('admin.officials.index')->with('success', 'Perangkat kelurahan berhasil diperbarui');
+        return redirect()->back()->with('success', 'Perangkat kelurahan berhasil diperbarui');
     }
 
     public function destroy(string $id)

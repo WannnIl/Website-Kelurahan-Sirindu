@@ -60,7 +60,7 @@ class PotentialController extends Controller
         }
 
         $potential->update($data);
-        return redirect()->route('admin.potentials.index')->with('success', 'Potensi berhasil diperbarui');
+        return redirect()->back()->with('success', 'Potensi berhasil diperbarui');
     }
 
     public function destroy(string $id)

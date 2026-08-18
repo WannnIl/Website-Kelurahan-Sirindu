@@ -122,10 +122,20 @@
     }
     
     @media (max-width: 640px) {
+        .slide-title {
+            font-size: 2.2rem;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+        .slide-subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
         .hero-buttons {
             flex-direction: column;
             width: 100%;
-            padding: 0 2rem;
+            padding: 0 1rem;
+            gap: 1rem;
         }
         .btn-hero-solid, .btn-hero-glass {
             width: 100%;
@@ -137,7 +147,7 @@
 <div class="slider-container">
     <div class="slide active" style="background-image: url('{{ asset('images/home/slide1.png') }}');">
         <div class="slide-overlay">
-            <h1 class="slide-title">Selamat Datang di Kelurahan Sirindu</h1>
+            <h1 class="slide-title">Selamat Datang di<br>Website Resmi Kelurahan Sirindu</h1>
             <p class="slide-subtitle">Lingkungan Asri, Warga Berseri</p>
             <div class="hero-buttons">
                 <a href="{{ route('profil') }}" class="btn-hero-solid">Profil Kelurahan</a>
@@ -175,7 +185,7 @@
         <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4rem;">
             
             <!-- Left Side: Typography & Context -->
-            <div style="flex: 1; min-width: 300px;" data-aos="fade-right">
+            <div class="typo-context" style="flex: 1; min-width: 300px;" data-aos="fade-right">
                 <div style="display: inline-block; padding: 0.5rem 1rem; background: rgba(37, 99, 235, 0.1); color: var(--primary-dark); font-weight: 700; font-size: 0.85rem; letter-spacing: 1.5px; border-radius: 99px; margin-bottom: 1.5rem; text-transform: uppercase;">
                     Fakta & Angka
                 </div>
@@ -190,7 +200,7 @@
             </div>
             
             <!-- Right Side: Bento Grid Stats -->
-            <div style="flex: 1.2; min-width: 300px; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: stretch;">
+            <div class="stat-bento-grid" style="flex: 1.2; min-width: 300px; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: stretch;">
                 
                 <!-- Stat Card 1: Total Penduduk (Large) -->
                 <div style="background: white; border: 1px solid #e2e8f0; padding: 2.5rem; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.02); transition: all 0.3s ease; display: flex; flex-direction: column; justify-content: center;" data-aos="fade-up" data-aos-delay="100" class="stat-premium-card">
@@ -212,7 +222,7 @@
                         <div class="stat-number" style="font-size: 2.8rem; font-weight: 800; color: #0f172a; line-height: 1; letter-spacing: -1px;" data-target="5">0</div>
                     </div>
                     
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                    <div class="stat-sub-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
                         <!-- Stat 3: Laki-laki -->
                         <div style="background: white; border: 1px solid #e2e8f0; padding: 1.5rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.02); transition: all 0.3s ease;" data-aos="fade-up" data-aos-delay="300" class="stat-premium-card">
                             <span style="font-size: 0.75rem; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 0.5rem;">Laki-laki</span>
@@ -247,7 +257,26 @@
         .statistik-premium h2 {
             font-size: 2.5rem !important;
         }
-    }
+        .berita-agenda-grid {
+            grid-template-columns: 1fr !important;
+        }
+        .glass-card-berita {
+            flex-direction: column !important;
+        }
+        .glass-card-berita img, .glass-card-berita .placeholder-img {
+            width: 100% !important;
+            height: 200px !important;
+        }
+        .typo-context, .stat-bento-grid {
+            min-width: 100% !important;
+        }
+        .stat-bento-grid, .stat-sub-grid {
+            grid-template-columns: 1fr !important;
+        }
+        .hero-buttons {
+            flex-direction: column;
+            width: 100%;
+        }
 </style>
 
 <!-- Animated Counter Script -->
@@ -281,9 +310,9 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 
-<section style="padding: 4rem 0;">
+<section style="padding: 4rem 0; overflow: hidden;">
     <div class="container">
-        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+        <div class="berita-agenda-grid" style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
             
             <!-- Berita Terkini -->
             <div>
@@ -294,11 +323,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 
                 <div style="display: flex; flex-direction: column; gap: 1.5rem;">
                     @forelse($articles as $index => $article)
-                        <div class="glass-card" style="display: flex; gap: 1.5rem; padding: 1.5rem; align-items: flex-start;" data-aos="fade-up" data-aos-delay="{{ $index * 100 }}">
+                        <div class="glass-card glass-card-berita" style="display: flex; gap: 1.5rem; padding: 1.5rem; align-items: flex-start;" data-aos="fade-up" data-aos-delay="{{ $index * 100 }}">
                             @if($article->image)
                                 <img src="{{ asset('storage/' . $article->image) }}" alt="{{ $article->title }}" style="width: 200px; height: 130px; object-fit: cover; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
                             @else
-                                <div style="width: 200px; height: 130px; background: rgba(0,0,0,0.03); border-radius: 12px; display:flex; align-items:center; justify-content:center; color: var(--text-light); border: 1px solid var(--border);">
+                                <div class="placeholder-img" style="width: 200px; height: 130px; background: rgba(0,0,0,0.03); border-radius: 12px; display:flex; align-items:center; justify-content:center; color: var(--text-light); border: 1px solid var(--border);">
                                     <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
                                 </div>
                             @endif

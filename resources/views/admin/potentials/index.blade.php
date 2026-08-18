@@ -40,7 +40,7 @@
                     <td>
                         <div class="action-group">
                             <a href="{{ route('admin.potentials.edit', $potential->id) }}" class="btn btn-warning">Edit</a>
-                            <form action="{{ route('admin.potentials.destroy', $potential->id) }}" method="POST" style="display:inline-block;" onsubmit="return confirm('Yakin ingin menghapus?');">
+                            <form action="{{ route('admin.potentials.destroy', $potential->id) }}" method="POST" style="display:inline-block;" class="form-delete">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn btn-danger">Hapus</button>

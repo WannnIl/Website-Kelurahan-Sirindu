@@ -35,7 +35,7 @@
                 <td>
                     <div class="action-group">
                         <a href="{{ route('admin.lingkungan.edit', $l->id) }}" class="btn btn-warning">Edit</a>
-                        <form action="{{ route('admin.lingkungan.destroy', $l->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus data ini?')">
+                        <form action="{{ route('admin.lingkungan.destroy', $l->id) }}" method="POST" class="form-delete">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn btn-danger">Hapus</button>

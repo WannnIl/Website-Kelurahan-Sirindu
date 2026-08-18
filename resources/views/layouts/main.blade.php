@@ -39,6 +39,7 @@
             color: var(--text-main);
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
         }
 
         h1, h2, h3, h4, h5, h6 {
@@ -61,10 +62,12 @@
             border-bottom: 1px solid rgba(0, 0, 0, 0.05);
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
             position: fixed;
-            width: 100%;
             top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
             height: 80px;
-            z-index: 1000;
+            z-index: 9999;
             transition: all 0.4s ease;
         }
 
@@ -75,9 +78,9 @@
         }
 
         .navbar.scrolled {
-            background-color: var(--white);
-            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            background-color: var(--white) !important;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
         }
 
         .nav-container {
@@ -167,7 +170,7 @@
         .dropdown-menu a {
             display: block;
             padding: 0.75rem 1.25rem;
-            color: var(--text-main);
+            color: var(--primary-dark);
             transition: all 0.3s ease;
             font-size: 0.95rem;
             text-align: left;
@@ -265,6 +268,114 @@
             margin: 0 auto;
             padding: 0 2rem;
         }
+
+        /* Mobile Menu Toggle Button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            z-index: 1001;
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: var(--primary-dark);
+            margin: 5px 0;
+            transition: 0.4s;
+            border-radius: 3px;
+        }
+
+        /* Mobile Menu active state (X shape) */
+        .mobile-menu-btn.active span:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+
+        .mobile-menu-btn.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-menu-btn.active span:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: var(--white);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2rem;
+                transition: left 0.4s ease;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+                overflow-y: auto;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-links li {
+                width: 100%;
+                margin-bottom: 1rem;
+            }
+
+            .nav-links a.btn-glass, .navbar-transparent:not(.scrolled) .nav-links a.btn-glass {
+                color: var(--primary-dark);
+                background: transparent;
+                border: none;
+                padding: 0.5rem 0;
+                font-size: 1.1rem;
+                display: block;
+                width: 100%;
+                border-radius: 0;
+                box-shadow: none;
+            }
+            
+            .navbar-transparent:not(.scrolled) .nav-links.active a.btn-glass {
+                color: var(--primary-dark);
+            }
+
+            .dropdown-menu {
+                position: static;
+                display: none;
+                box-shadow: none;
+                border: none;
+                background: rgba(0,0,0,0.03);
+                width: 100%;
+                padding: 0.5rem;
+                margin-top: 0.5rem;
+            }
+
+            .dropdown.active .dropdown-menu {
+                display: block;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 0 1.5rem;
+            }
+            
+            .nav-container {
+                padding: 0 1rem;
+            }
+        }
+
 
         .btn {
             display: inline-block;
@@ -383,7 +494,7 @@
         
         .card-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 2rem;
         }
 
@@ -428,10 +539,15 @@
                 <img src="{{ asset('images/logo.png') }}" alt="Logo Majene" style="width: 44px; height: auto;">
                 <div style="display: flex; flex-direction: column; line-height: 1.15;">
                     <span style="font-size: 1.3rem; font-weight: 800; letter-spacing: -0.5px;">Kelurahan Sirindu</span>
-                    <span style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.75;">Kabupaten Majene</span>
+                    <span style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.75;">Kab. Majene</span>
                 </div>
             </a>
-            <ul class="nav-links">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
                 <li><a href="{{ route('home') }}" class="btn btn-glass">Beranda</a></li>
                 <li class="dropdown">
                     <a class="btn btn-glass" style="cursor: pointer;">Profil Kelurahan <i class="dropdown-icon">▼</i></a>
@@ -470,7 +586,7 @@
                 <div style="display: flex; flex-direction: column; gap: 1rem; color: #cbd5e1;">
                     <p style="margin: 0; display: flex; align-items: center; gap: 0.75rem;">
                         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                        Jl. Merdeka No. 123, Kelurahan Sirindu, 12345
+                        Jl. Poros Majene-Mamuju KM.23, Kelurahan Sirindu, Kecamatan Pamboang, Kabupaten Mamuju
                     </p>
                     <p style="margin: 0; display: flex; align-items: center; gap: 0.75rem;">
                         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
@@ -478,14 +594,20 @@
                     </p>
                     <p style="margin: 0; display: flex; align-items: center; gap: 0.75rem;">
                         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                        kontak@sirindu.desa.id
+                        sirindukelurahan@gmail.com
                     </p>
                 </div>
                 
                 <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
-                    <a href="#" style="color: white; text-decoration: none; padding: 0.5rem 1rem; background: rgba(255,255,255,0.1); border-radius: 4px; transition: background 0.3s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">FB</a>
-                    <a href="#" style="color: white; text-decoration: none; padding: 0.5rem 1rem; background: rgba(255,255,255,0.1); border-radius: 4px; transition: background 0.3s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">IG</a>
-                    <a href="#" style="color: white; text-decoration: none; padding: 0.5rem 1rem; background: rgba(255,255,255,0.1); border-radius: 4px; transition: background 0.3s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">TW</a>
+                    <a href="https://www.facebook.com/share/1BfQjNW2j8/" target="_blank" style="color: white; text-decoration: none; padding: 0.6rem; background: rgba(255,255,255,0.1); border-radius: 8px; transition: background 0.3s; display: flex; align-items: center; justify-content: center;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'" title="Facebook">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/kelurahansirindu/" target="_blank" style="color: white; text-decoration: none; padding: 0.6rem; background: rgba(255,255,255,0.1); border-radius: 8px; transition: background 0.3s; display: flex; align-items: center; justify-content: center;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'" title="Instagram">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                    <a href="https://www.youtube.com/@SirinduKelurahan" target="_blank" style="color: white; text-decoration: none; padding: 0.6rem; background: rgba(255,255,255,0.1); border-radius: 8px; transition: background 0.3s; display: flex; align-items: center; justify-content: center;" onmouseover="this.style.background='#ef4444'" onmouseout="this.style.background='rgba(255,255,255,0.1)'" title="YouTube">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    </a>
                 </div>
             </div>
 
@@ -533,6 +655,45 @@
                     navbar.classList.remove('scrolled');
                 }
             }
+        });
+
+        // Mobile Menu Logic
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const dropdowns = document.querySelectorAll('.dropdown');
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', function() {
+                this.classList.toggle('active');
+                navLinks.classList.toggle('active');
+                
+                // Change navbar background when menu opens at top
+                var navbar = document.querySelector('.navbar');
+                if (navLinks.classList.contains('active')) {
+                    navbar.style.backgroundColor = 'var(--white)';
+                    document.querySelector('.navbar .logo').style.color = 'var(--primary-dark)';
+                    const spans = mobileMenuBtn.querySelectorAll('span');
+                    spans.forEach(span => span.style.backgroundColor = 'var(--primary-dark)');
+                } else {
+                    navbar.style.backgroundColor = '';
+                    document.querySelector('.navbar .logo').style.color = '';
+                    const spans = mobileMenuBtn.querySelectorAll('span');
+                    spans.forEach(span => span.style.backgroundColor = '');
+                }
+            });
+        }
+
+        // Mobile Dropdown Toggle
+        dropdowns.forEach(dropdown => {
+            dropdown.addEventListener('click', function(e) {
+                if (window.innerWidth <= 768) {
+                    // Prevent closing if clicking on link inside dropdown menu
+                    if (!e.target.closest('.dropdown-menu')) {
+                        e.preventDefault();
+                        this.classList.toggle('active');
+                    }
+                }
+            });
         });
     </script>
     <script src="{{ asset('js/chat-widget.js') }}"></script>

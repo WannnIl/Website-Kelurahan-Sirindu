@@ -91,7 +91,7 @@ class LingkunganController extends Controller
 
         $lingkungan->update($data);
 
-        return redirect()->route('admin.lingkungan.index')->with('success', 'Data Lingkungan berhasil diperbarui.');
+        return redirect()->back()->with('success', 'Data Lingkungan berhasil diperbarui.');
     }
 
     public function destroy(Lingkungan $lingkungan)
