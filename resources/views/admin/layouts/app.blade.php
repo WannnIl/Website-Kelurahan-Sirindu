@@ -282,6 +282,16 @@
             font-size: 0.82rem;
             font-weight: 600;
             color: var(--ink-2);
+            padding: 0.35rem 0.8rem 0.35rem 0.35rem;
+            border: 1px solid var(--line);
+            border-radius: 30px;
+            transition: all 0.2s;
+            background: var(--white);
+        }
+        .topbar-user:hover {
+            border-color: var(--blue);
+            background: var(--blue-soft);
+            color: var(--blue);
         }
         .topbar-avatar {
             width: 30px;
@@ -497,6 +507,7 @@
         }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    @yield('styles')
 </head>
 <body>
 
@@ -504,9 +515,9 @@
     <aside class="sidebar">
         <!-- Brand -->
         <div class="sb-brand">
-            <div class="sb-brand-mark">🏛</div>
+            <img src="{{ asset('images/logo.png') }}" alt="Logo Kelurahan" style="width: 34px; height: auto; object-fit: contain;">
             <div class="sb-brand-text">
-                <div class="sb-brand-name">Sirindu</div>
+                <div class="sb-brand-name">Kelurahan Sirindu</div>
                 <div class="sb-brand-sub">Admin Panel</div>
             </div>
         </div>
@@ -527,6 +538,15 @@
 
             <div class="sb-divider"></div>
             <div class="sb-section">Kelola Konten</div>
+        
+            <a href="{{ route('admin.sliders.index') }}"
+               class="sb-link {{ request()->routeIs('admin.sliders.*') ? 'active' : '' }}">
+                <svg class="sb-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="3" y="3" width="18" height="14" rx="2"/>
+                    <path d="M3 13l4-4 4 4 M14 9l2-2 5 5 M8 21h8 M12 17v4"/>
+                </svg>
+                <span class="sb-link-label">Slide Beranda</span>
+            </a>
 
             <a href="{{ route('admin.profiles.index') }}"
                class="sb-link {{ request()->routeIs('admin.profiles.*') ? 'active' : '' }}">
@@ -602,7 +622,7 @@
 
         <!-- Footer -->
         <div class="sb-footer">
-            <form action="{{ route('logout') }}" method="POST">
+            <form id="logout-form" action="{{ route('logout') }}" method="POST">
                 @csrf
                 <button type="submit" class="sb-logout">
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -635,10 +655,16 @@
                     </svg>
                     Lihat Website
                 </a>
-                <div class="topbar-user">
-                    <div class="topbar-avatar">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}</div>
-                    {{ Auth::user()->name }}
-                </div>
+                <a href="{{ route('admin.account.edit') }}" style="text-decoration: none;">
+                    <div class="topbar-user">
+                        @if(Auth::user()->photo)
+                            <img src="{{ asset('storage/' . Auth::user()->photo) }}" alt="Profile" class="topbar-avatar" style="object-fit: cover;">
+                        @else
+                            <div class="topbar-avatar">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}</div>
+                        @endif
+                        {{ Auth::user()->name }}
+                    </div>
+                </a>
             </div>
         </div>
 
@@ -697,7 +723,30 @@
                     });
                 });
             });
+
+            // Logout Confirmation
+            const logoutForm = document.getElementById('logout-form');
+            if (logoutForm) {
+                logoutForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    Swal.fire({
+                        title: 'Konfirmasi Keluar',
+                        text: "Apakah Anda yakin ingin keluar dari halaman admin?",
+                        icon: 'question',
+                        showCancelButton: true,
+                        confirmButtonColor: '#ef4444',
+                        cancelButtonColor: '#64748b',
+                        confirmButtonText: 'Ya, Keluar!',
+                        cancelButtonText: 'Batal'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            logoutForm.submit();
+                        }
+                    });
+                });
+            }
         });
     </script>
+    @yield('scripts')
 </body>
 </html>

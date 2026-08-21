@@ -57,6 +57,11 @@ class PotentialController extends Controller
                 \Illuminate\Support\Facades\Storage::disk('public')->delete($potential->image);
             }
             $data['image'] = $request->file('image')->store('potentials', 'public');
+        } elseif ($request->input('delete_image') == '1') {
+            if ($potential->image) {
+                \Illuminate\Support\Facades\Storage::disk('public')->delete($potential->image);
+            }
+            $data['image'] = null;
         }
 
         $potential->update($data);

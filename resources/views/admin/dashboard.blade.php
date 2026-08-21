@@ -195,8 +195,8 @@
 
 <!-- Greeting -->
 <div class="hero-greeting">
-    <h1>Selamat datang, <em>{{ explode(' ', Auth::user()->name)[0] }}.</em></h1>
-    <p>Panel administrasi Kelurahan Sirindu — hari ini {{ \Carbon\Carbon::now()->locale('id')->isoFormat('dddd, D MMMM Y') }}</p>
+    <h1>Selamat datang, <em>{{ Auth::user()->name }}.</em></h1>
+    <p>Dashboard Admin Kelurahan Sirindu - Hari ini adalah {{ \Carbon\Carbon::now()->locale('id')->isoFormat('dddd, D MMMM Y') }}</p>
 </div>
 
 <!-- Stats -->

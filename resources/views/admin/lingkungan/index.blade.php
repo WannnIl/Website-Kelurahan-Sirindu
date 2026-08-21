@@ -5,7 +5,6 @@
 @section('content')
 <div class="page-header">
     <h1>Data Lingkungan</h1>
-    <a href="{{ route('admin.lingkungan.create') }}" class="btn">Tambah Data</a>
 </div>
 
 @if(session('success'))
@@ -35,11 +34,6 @@
                 <td>
                     <div class="action-group">
                         <a href="{{ route('admin.lingkungan.edit', $l->id) }}" class="btn btn-warning">Edit</a>
-                        <form action="{{ route('admin.lingkungan.destroy', $l->id) }}" method="POST" class="form-delete">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-danger">Hapus</button>
-                        </form>
                     </div>
                 </td>
             </tr>

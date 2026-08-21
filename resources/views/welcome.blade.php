@@ -145,36 +145,22 @@
 </style>
 
 <div class="slider-container">
-    <div class="slide active" style="background-image: url('{{ asset('images/home/slide1.png') }}');">
+    @foreach($sliders as $index => $slider)
+    @php
+        $defaultImages = ['images/home/slide1.png', 'images/home/slide2.jpg', 'images/home/slide3.jpg'];
+        $bgImage = $slider->image ? asset('storage/' . $slider->image) : asset($defaultImages[$index] ?? 'images/home/slide1.png');
+    @endphp
+    <div class="slide {{ $index === 0 ? 'active' : '' }}" style="background-image: url('{{ $bgImage }}');">
         <div class="slide-overlay">
-            <h1 class="slide-title">Selamat Datang di<br>Website Resmi Kelurahan Sirindu</h1>
-            <p class="slide-subtitle">Lingkungan Asri, Warga Berseri</p>
+            <h1 class="slide-title">{!! $slider->title !!}</h1>
+            <p class="slide-subtitle">{{ $slider->subtitle }}</p>
             <div class="hero-buttons">
                 <a href="{{ route('profil') }}" class="btn-hero-solid">Profil Kelurahan</a>
                 <a href="#jelajahi" class="btn-hero-glass">Jelajahi <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg></a>
             </div>
         </div>
     </div>
-    <div class="slide" style="background-image: url('{{ asset('images/home/slide2.jpg') }}');">
-        <div class="slide-overlay">
-            <h1 class="slide-title">Membangun Bersama</h1>
-            <p class="slide-subtitle">Gotong royong untuk kemajuan desa</p>
-            <div class="hero-buttons">
-                <a href="{{ route('profil') }}" class="btn-hero-solid">Profil Kelurahan</a>
-                <a href="#jelajahi" class="btn-hero-glass">Jelajahi <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg></a>
-            </div>
-        </div>
-    </div>
-    <div class="slide" style="background-image: url('{{ asset('images/home/slide3.jpg') }}');">
-        <div class="slide-overlay">
-            <h1 class="slide-title">Pelayanan Prima</h1>
-            <p class="slide-subtitle">Berdedikasi melayani seluruh warga</p>
-            <div class="hero-buttons">
-                <a href="{{ route('profil') }}" class="btn-hero-solid">Profil Kelurahan</a>
-                <a href="#jelajahi" class="btn-hero-glass">Jelajahi <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg></a>
-            </div>
-        </div>
-    </div>
+    @endforeach
 </div>
 
 <section id="jelajahi" class="statistik-premium" style="padding: 7rem 0; background: #ffffff; position: relative; overflow: hidden; border-top: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9;">

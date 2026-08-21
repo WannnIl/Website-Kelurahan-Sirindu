@@ -62,6 +62,11 @@ class ArticleController extends Controller
                 \Illuminate\Support\Facades\Storage::disk('public')->delete($article->image);
             }
             $data['image'] = $request->file('image')->store('articles', 'public');
+        } elseif ($request->input('delete_image') == '1') {
+            if ($article->image) {
+                \Illuminate\Support\Facades\Storage::disk('public')->delete($article->image);
+            }
+            $data['image'] = null;
         }
 
         $article->update($data);

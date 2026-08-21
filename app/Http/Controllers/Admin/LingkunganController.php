@@ -68,25 +68,42 @@ class LingkunganController extends Controller
             'image3' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:20480',
         ]);
 
-        $data = $request->except(['image', 'image2', 'image3']);
+        $data = $request->except(['image', 'image2', 'image3', 'delete_image', 'delete_image2', 'delete_image3']);
 
         if ($request->hasFile('image')) {
             if ($lingkungan->image) {
                 Storage::disk('public')->delete($lingkungan->image);
             }
             $data['image'] = $request->file('image')->store('lingkungan', 'public');
+        } elseif ($request->input('delete_image') == '1') {
+            if ($lingkungan->image) {
+                Storage::disk('public')->delete($lingkungan->image);
+            }
+            $data['image'] = null;
         }
+
         if ($request->hasFile('image2')) {
             if ($lingkungan->image2) {
                 Storage::disk('public')->delete($lingkungan->image2);
             }
             $data['image2'] = $request->file('image2')->store('lingkungan', 'public');
+        } elseif ($request->input('delete_image2') == '1') {
+            if ($lingkungan->image2) {
+                Storage::disk('public')->delete($lingkungan->image2);
+            }
+            $data['image2'] = null;
         }
+
         if ($request->hasFile('image3')) {
             if ($lingkungan->image3) {
                 Storage::disk('public')->delete($lingkungan->image3);
             }
             $data['image3'] = $request->file('image3')->store('lingkungan', 'public');
+        } elseif ($request->input('delete_image3') == '1') {
+            if ($lingkungan->image3) {
+                Storage::disk('public')->delete($lingkungan->image3);
+            }
+            $data['image3'] = null;
         }
 
         $lingkungan->update($data);

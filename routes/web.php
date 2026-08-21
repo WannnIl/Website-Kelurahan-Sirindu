@@ -34,7 +34,12 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::resource('potentials', PotentialController::class);
     Route::resource('articles', ArticleController::class);
     Route::resource('agendas', AgendaController::class);
-    Route::resource('lingkungan', LingkunganController::class);
+    Route::resource('sliders', \App\Http\Controllers\Admin\SliderController::class)->only(['index', 'edit', 'update']);
+    Route::resource('lingkungan', LingkunganController::class)->except(['create', 'store', 'destroy']);
     Route::get('demographics', [App\Http\Controllers\Admin\DemographicController::class, 'index'])->name('demographics.index');
     Route::post('demographics', [App\Http\Controllers\Admin\DemographicController::class, 'update'])->name('demographics.update');
+    
+    // Account / Profile Admin routes
+    Route::get('account', [App\Http\Controllers\Admin\AccountController::class, 'edit'])->name('account.edit');
+    Route::put('account', [App\Http\Controllers\Admin\AccountController::class, 'update'])->name('account.update');
 });

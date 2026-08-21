@@ -11,6 +11,7 @@ class HomeController extends Controller
 {
     public function index()
     {
+        $sliders = \App\Models\Slider::orderBy('order_number')->get();
         $articles = \App\Models\Article::latest('published_at')->take(3)->get();
         $agendas = \App\Models\Agenda::orderBy('date', 'desc')->take(4)->get();
         
@@ -21,7 +22,7 @@ class HomeController extends Controller
             'female_population' => 951,
         ]);
         
-        return view('welcome', compact('articles', 'agendas', 'demographic'));
+        return view('welcome', compact('sliders', 'articles', 'agendas', 'demographic'));
     }
 
     public function profil()

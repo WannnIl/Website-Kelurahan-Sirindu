@@ -28,8 +28,8 @@
         <form method="POST" action="{{ route('login') }}">
             @csrf
             <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" name="email" id="email" required autofocus value="{{ old('email') }}">
+                <label for="username">Username</label>
+                <input type="text" name="username" id="username" required autofocus value="{{ old('username') }}">
             </div>
             <div class="form-group">
                 <label for="password">Password</label>

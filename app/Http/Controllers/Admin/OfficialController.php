@@ -59,6 +59,11 @@ class OfficialController extends Controller
                 \Illuminate\Support\Facades\Storage::disk('public')->delete($official->photo);
             }
             $data['photo'] = $request->file('photo')->store('officials', 'public');
+        } elseif ($request->input('delete_photo') == '1') {
+            if ($official->photo) {
+                \Illuminate\Support\Facades\Storage::disk('public')->delete($official->photo);
+            }
+            $data['photo'] = null;
         }
 
         $official->update($data);
