@@ -97,7 +97,7 @@
             position: relative;
             z-index: 1;
         }
-        
+
         .proker-utama-icon::after {
             content: '';
             position: absolute;
@@ -108,9 +108,9 @@
             opacity: 0.5;
             z-index: -1;
         }
-        
+
         .proker-utama-icon svg {
-            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
             position: relative;
             z-index: 2;
         }
@@ -587,48 +587,75 @@
 
                 <div class="proker-utama-card" data-aos="zoom-in" data-aos-delay="100">
                     <div class="proker-utama-icon">
-                        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
+                        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2v10c0 5.5-4.5 10-10 10Z"></path>
                             <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
                         </svg>
                     </div>
                     <h3 class="proker-utama-title">Sosialisasi, Edukasi, dan Implementasi Lubang Sampah Organik</h3>
                     <p class="proker-utama-desc">
-                        Program ini merupakan upaya meningkatkan kepedulian masyarakat terhadap kebersihan lingkungan dengan memperkenalkan komposter sebagai solusi pengelolaan sampah organik. Sampah yang sebelumnya dibuang akan diolah menjadi pupuk kompos yang dapat dimanfaatkan untuk tanaman pekarangan maupun lahan pertanian.
+                        Program ini merupakan upaya meningkatkan kepedulian masyarakat terhadap kebersihan lingkungan dengan
+                        memperkenalkan komposter sebagai solusi pengelolaan sampah organik. Sampah yang sebelumnya dibuang
+                        akan diolah menjadi pupuk kompos yang dapat dimanfaatkan untuk tanaman pekarangan maupun lahan
+                        pertanian.
                     </p>
-                    
+
                     <!-- Carousel Gambar Dokumentasi Proker Utama -->
-                    <div class="proker-carousel" style="margin-top: 2rem; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); position: relative;">
+                    <div class="proker-carousel"
+                        style="margin-top: 2rem; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); position: relative;">
                         <!-- Slides Wrapper -->
-                        <div class="carousel-inner" id="prokerCarouselInner" style="display: flex; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); width: 100%;">
+                        <div class="carousel-inner" id="prokerCarouselInner"
+                            style="display: flex; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); width: 100%;">
                             <!-- Slide 1 -->
                             <div class="carousel-item" style="min-width: 100%;">
-                                <img src="{{ asset('images/kkn/proker/DokumentasiProkerUtama1.jpg') }}" alt="Dokumentasi Proker Utama 1" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block;">
+                                <img src="{{ asset('images/kkn/proker/DokumentasiProkerUtama1.jpg') }}"
+                                    alt="Dokumentasi Proker Utama 1"
+                                    style="width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block;">
                             </div>
                             <!-- Slide 2 -->
                             <div class="carousel-item" style="min-width: 100%;">
-                                <img src="{{ asset('images/kkn/proker/DokumentasiProkerUtama2.jpg') }}" alt="Dokumentasi Proker Utama 2" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block;">
+                                <img src="{{ asset('images/kkn/proker/DokumentasiProkerUtama2.jpg') }}"
+                                    alt="Dokumentasi Proker Utama 2"
+                                    style="width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block;">
                             </div>
                             <!-- Slide 3 -->
                             <div class="carousel-item" style="min-width: 100%;">
-                                <img src="{{ asset('images/kkn/proker/DokumentasiProkerUtama3.jpg') }}" alt="Dokumentasi Proker Utama 3" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block;">
+                                <img src="{{ asset('images/kkn/proker/DokumentasiProkerUtama3.jpg') }}"
+                                    alt="Dokumentasi Proker Utama 3"
+                                    style="width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block;">
                             </div>
                         </div>
 
                         <!-- Navigation Arrows -->
-                        <button class="carousel-btn prev-btn" onclick="moveCarousel(-1)" style="position: absolute; top: 50%; left: 15px; transform: translateY(-50%); background: rgba(255, 255, 255, 0.85); border: none; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.15); z-index: 10; transition: all 0.3s;" onmouseover="this.style.background='#ffffff'; this.style.transform='translateY(-50%) scale(1.05)';" onmouseout="this.style.background='rgba(255, 255, 255, 0.85)'; this.style.transform='translateY(-50%) scale(1)';">
-                            <svg width="22" height="22" fill="none" stroke="#1e40af" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+                        <button class="carousel-btn prev-btn" onclick="moveCarousel(-1)"
+                            style="position: absolute; top: 50%; left: 15px; transform: translateY(-50%); background: rgba(255, 255, 255, 0.85); border: none; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.15); z-index: 10; transition: all 0.3s;"
+                            onmouseover="this.style.background='#ffffff'; this.style.transform='translateY(-50%) scale(1.05)';"
+                            onmouseout="this.style.background='rgba(255, 255, 255, 0.85)'; this.style.transform='translateY(-50%) scale(1)';">
+                            <svg width="22" height="22" fill="none" stroke="#1e40af" stroke-width="2.5"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M15 18l-6-6 6-6"></path>
+                            </svg>
                         </button>
-                        <button class="carousel-btn next-btn" onclick="moveCarousel(1)" style="position: absolute; top: 50%; right: 15px; transform: translateY(-50%); background: rgba(255, 255, 255, 0.85); border: none; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.15); z-index: 10; transition: all 0.3s;" onmouseover="this.style.background='#ffffff'; this.style.transform='translateY(-50%) scale(1.05)';" onmouseout="this.style.background='rgba(255, 255, 255, 0.85)'; this.style.transform='translateY(-50%) scale(1)';">
-                            <svg width="22" height="22" fill="none" stroke="#1e40af" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
+                        <button class="carousel-btn next-btn" onclick="moveCarousel(1)"
+                            style="position: absolute; top: 50%; right: 15px; transform: translateY(-50%); background: rgba(255, 255, 255, 0.85); border: none; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.15); z-index: 10; transition: all 0.3s;"
+                            onmouseover="this.style.background='#ffffff'; this.style.transform='translateY(-50%) scale(1.05)';"
+                            onmouseout="this.style.background='rgba(255, 255, 255, 0.85)'; this.style.transform='translateY(-50%) scale(1)';">
+                            <svg width="22" height="22" fill="none" stroke="#1e40af" stroke-width="2.5"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 18l6-6-6-6"></path>
+                            </svg>
                         </button>
 
                         <!-- Indicators / Lines -->
-                        <div class="carousel-indicators" style="position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10;">
-                            <span class="carousel-dot active" onclick="currentSlide(0)" style="width: 25px; height: 5px; background: white; border-radius: 4px; cursor: pointer; opacity: 1; transition: all 0.3s ease; box-shadow: 0 1px 3px rgba(0,0,0,0.4);"></span>
-                            <span class="carousel-dot" onclick="currentSlide(1)" style="width: 10px; height: 5px; background: white; border-radius: 4px; cursor: pointer; opacity: 0.5; transition: all 0.3s ease; box-shadow: 0 1px 3px rgba(0,0,0,0.4);"></span>
-                            <span class="carousel-dot" onclick="currentSlide(2)" style="width: 10px; height: 5px; background: white; border-radius: 4px; cursor: pointer; opacity: 0.5; transition: all 0.3s ease; box-shadow: 0 1px 3px rgba(0,0,0,0.4);"></span>
+                        <div class="carousel-indicators"
+                            style="position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10;">
+                            <span class="carousel-dot active" onclick="currentSlide(0)"
+                                style="width: 25px; height: 5px; background: white; border-radius: 4px; cursor: pointer; opacity: 1; transition: all 0.3s ease; box-shadow: 0 1px 3px rgba(0,0,0,0.4);"></span>
+                            <span class="carousel-dot" onclick="currentSlide(1)"
+                                style="width: 10px; height: 5px; background: white; border-radius: 4px; cursor: pointer; opacity: 0.5; transition: all 0.3s ease; box-shadow: 0 1px 3px rgba(0,0,0,0.4);"></span>
+                            <span class="carousel-dot" onclick="currentSlide(2)"
+                                style="width: 10px; height: 5px; background: white; border-radius: 4px; cursor: pointer; opacity: 0.5; transition: all 0.3s ease; box-shadow: 0 1px 3px rgba(0,0,0,0.4);"></span>
                         </div>
                     </div>
                 </div>
@@ -646,7 +673,7 @@
                     <!-- Mahasiswa 1 -->
                     <div class="mahasiswa-card" data-aos="fade-up" data-aos-delay="100">
                         <div class="kkn-image-wrapper">
-                            <img src="{{ asset('images/kkn/Alif.JPG') }}" alt="Foto Koordinator" class="mahasiswa-photo">
+                            <img src="{{ asset('images/kkn/Alif.jpg') }}" alt="Foto Koordinator" class="mahasiswa-photo">
                             <div class="kkn-image-overlay">
                                 <div class="mahasiswa-divisi">Koordinator</div>
                                 <h3 class="mahasiswa-name">Muhammad Alif Anshar</h3>
@@ -656,11 +683,14 @@
                         </div>
                         <div class="mahasiswa-content">
                             <div class="proker-label">Program Kerja Individu</div>
-                            <h4 class="proker-title">Pengembangan Chatbot AI Sebagai Media Informasi Digital Kelurahan Sirindu</h4>
-                            <button class="btn-detail-proker" onclick="openProkerModal(this)" data-image="{{ asset('images/kkn/proker/ProkerAlif.jpeg') }}">
+                            <h4 class="proker-title">Pengembangan Chatbot AI Sebagai Media Informasi Digital Kelurahan
+                                Sirindu</h4>
+                            <button class="btn-detail-proker" onclick="openProkerModal(this)"
+                                data-image="{{ asset('images/kkn/proker/ProkerAlif.jpeg') }}">
                                 Lihat Detail
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                    stroke-linejoin="round">
                                     <path d="M5 12h14"></path>
                                     <path d="M12 5l7 7-7 7"></path>
                                 </svg>
@@ -697,7 +727,7 @@
                     <!-- Mahasiswa 2 -->
                     <div class="mahasiswa-card" data-aos="fade-up" data-aos-delay="200">
                         <div class="kkn-image-wrapper">
-                            <img src="{{ asset('images/kkn/Tiara.JPG') }}" alt="Foto Anggota" class="mahasiswa-photo">
+                            <img src="{{ asset('images/kkn/Tiara.jpg') }}" alt="Foto Anggota" class="mahasiswa-photo">
                             <div class="kkn-image-overlay">
                                 <div class="mahasiswa-divisi">Sekretaris</div>
                                 <h3 class="mahasiswa-name">Mutiara Putri Nirmala</h3>
@@ -707,8 +737,10 @@
                         </div>
                         <div class="mahasiswa-content">
                             <div class="proker-label">Program Kerja Individu</div>
-                            <h4 class="proker-title">Hukum atau Hoaks? Edukasi Hukum Interaktif (Melalui Analisis Studi Kasus) Bagi Pemuda Kelurahan</h4>
-                            <button class="btn-detail-proker" onclick="openProkerModal(this)" data-image="{{ asset('images/kkn/proker/ProkerTiara.jpg') }}">
+                            <h4 class="proker-title">Hukum atau Hoaks? Edukasi Hukum Interaktif (Melalui Analisis Studi
+                                Kasus) Bagi Pemuda Kelurahan</h4>
+                            <button class="btn-detail-proker" onclick="openProkerModal(this)"
+                                data-image="{{ asset('images/kkn/proker/ProkerTiara.jpg') }}">
                                 Lihat Detail
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
@@ -747,7 +779,7 @@
                     <!-- Mahasiswa 3 -->
                     <div class="mahasiswa-card" data-aos="fade-up" data-aos-delay="300">
                         <div class="kkn-image-wrapper">
-                            <img src="{{ asset('images/kkn/Rini.JPG') }}" alt="Foto Anggota" class="mahasiswa-photo">
+                            <img src="{{ asset('images/kkn/Rini.jpg') }}" alt="Foto Anggota" class="mahasiswa-photo">
                             <div class="kkn-image-overlay">
                                 <div class="mahasiswa-divisi">Bendahara</div>
                                 <h3 class="mahasiswa-name">Rini Astuti</h3>
@@ -758,7 +790,8 @@
                         <div class="mahasiswa-content">
                             <div class="proker-label">Program Kerja Individu</div>
                             <h4 class="proker-title">Massulekka, Edukasi Sejarah Mandar dari Lensa Budaya dan Agama</h4>
-                            <button class="btn-detail-proker" onclick="openProkerModal(this)" data-image="{{ asset('images/kkn/proker/ProkerRini.jpg') }}">
+                            <button class="btn-detail-proker" onclick="openProkerModal(this)"
+                                data-image="{{ asset('images/kkn/proker/ProkerRini.jpg') }}">
                                 Lihat Detail
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
@@ -797,7 +830,7 @@
                     <!-- Mahasiswa 6 -->
                     <div class="mahasiswa-card" data-aos="fade-up" data-aos-delay="400">
                         <div class="kkn-image-wrapper">
-                            <img src="{{ asset('images/kkn/Citra.JPG') }}" alt="Foto Anggota" class="mahasiswa-photo">
+                            <img src="{{ asset('images/kkn/Citra.jpg') }}" alt="Foto Anggota" class="mahasiswa-photo">
                             <div class="kkn-image-overlay">
                                 <div class="mahasiswa-divisi">Humas & Acara</div>
                                 <h3 class="mahasiswa-name">Citra Fikriah Jamal</h3>
@@ -807,8 +840,10 @@
                         </div>
                         <div class="mahasiswa-content">
                             <div class="proker-label">Program Kerja Individu</div>
-                            <h4 class="proker-title">Sirindu Eco-Science Corner: Media Edukasi Pengelolaan Sampah dan Lingkungan berbasis Sains</h4>
-                            <button class="btn-detail-proker" onclick="openProkerModal(this)" data-image="{{ asset('images/kkn/proker/ProkerCitra.jpeg') }}">
+                            <h4 class="proker-title">Sirindu Eco-Science Corner: Media Edukasi Pengelolaan Sampah dan
+                                Lingkungan berbasis Sains</h4>
+                            <button class="btn-detail-proker" onclick="openProkerModal(this)"
+                                data-image="{{ asset('images/kkn/proker/ProkerCitra.jpeg') }}">
                                 Lihat Detail
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
@@ -847,7 +882,7 @@
                     <!-- Mahasiswa 5 -->
                     <div class="mahasiswa-card" data-aos="fade-up" data-aos-delay="500">
                         <div class="kkn-image-wrapper">
-                            <img src="{{ asset('images/kkn/Ilham.JPG') }}" alt="Foto Anggota" class="mahasiswa-photo">
+                            <img src="{{ asset('images/kkn/Ilham.jpg') }}" alt="Foto Anggota" class="mahasiswa-photo">
                             <div class="kkn-image-overlay">
                                 <div class="mahasiswa-divisi">PDD</div>
                                 <h3 class="mahasiswa-name">Ilham Kurniawan</h3>
@@ -857,8 +892,10 @@
                         </div>
                         <div class="mahasiswa-content">
                             <div class="proker-label">Program Kerja Individu</div>
-                            <h4 class="proker-title">Digitalisasi Informasi Kelurahan Sirindu berbasis Website dan Informasi Publik</h4>
-                            <button class="btn-detail-proker" onclick="openProkerModal(this)" data-image="{{ asset('images/kkn/proker/ProkerIlham.jpeg') }}">
+                            <h4 class="proker-title">Digitalisasi Informasi Kelurahan Sirindu berbasis Website dan
+                                Informasi Publik</h4>
+                            <button class="btn-detail-proker" onclick="openProkerModal(this)"
+                                data-image="{{ asset('images/kkn/proker/ProkerIlham.jpeg') }}">
                                 Lihat Detail
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
@@ -898,7 +935,7 @@
                     <!-- Mahasiswa 7 -->
                     <div class="mahasiswa-card" data-aos="fade-up" data-aos-delay="600">
                         <div class="kkn-image-wrapper">
-                            <img src="{{ asset('images/kkn/Nanda.JPG') }}" alt="Foto Anggota" class="mahasiswa-photo">
+                            <img src="{{ asset('images/kkn/Nanda.jpg') }}" alt="Foto Anggota" class="mahasiswa-photo">
                             <div class="kkn-image-overlay">
                                 <div class="mahasiswa-divisi">Humas & Acara</div>
                                 <h3 class="mahasiswa-name">Nanda Nurwalida Putri</h3>
@@ -908,8 +945,10 @@
                         </div>
                         <div class="mahasiswa-content">
                             <div class="proker-label">Program Kerja Individu</div>
-                            <h4 class="proker-title">Video Dokumenter Potensi Wisata, Budaya, dan Kehidupan Masyarakat Kelurahan Sirindu</h4>
-                            <button class="btn-detail-proker" onclick="openProkerModal(this)" data-image="{{ asset('images/kkn/proker/ProkerNanda.jpeg') }}">
+                            <h4 class="proker-title">Video Dokumenter Potensi Wisata, Budaya, dan Kehidupan Masyarakat
+                                Kelurahan Sirindu</h4>
+                            <button class="btn-detail-proker" onclick="openProkerModal(this)"
+                                data-image="{{ asset('images/kkn/proker/ProkerNanda.jpeg') }}">
                                 Lihat Detail
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
@@ -987,7 +1026,8 @@
 
                 const imageContainer = document.querySelector('.modal-image-placeholder');
                 if (imageSrc && imageSrc.trim() !== '') {
-                    imageContainer.innerHTML = `<img src="${imageSrc}" alt="Dokumentasi Proker" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">`;
+                    imageContainer.innerHTML =
+                        `<img src="${imageSrc}" alt="Dokumentasi Proker" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">`;
                     imageContainer.style.border = 'none';
                     imageContainer.style.background = 'transparent';
                 } else {
@@ -1038,7 +1078,7 @@
             function updateCarousel() {
                 if (!carouselInner) return;
                 carouselInner.style.transform = `translateX(-${slideIndex * 100}%)`;
-                
+
                 dots.forEach((dot, index) => {
                     if (index === slideIndex) {
                         dot.style.opacity = '1';

@@ -147,8 +147,8 @@
 <div class="slider-container">
     @foreach($sliders as $index => $slider)
     @php
-        $defaultImages = ['images/home/slide1.png', 'images/home/slide2.jpg', 'images/home/slide3.jpg'];
-        $bgImage = $slider->image ? asset('storage/' . $slider->image) : asset($defaultImages[$index] ?? 'images/home/slide1.png');
+        $defaultImages = ['images/home/slide1.jpg', 'images/home/slide2.jpg', 'images/home/slide3.jpg'];
+        $bgImage = $slider->image ? asset('storage/' . $slider->image) : asset($defaultImages[$index] ?? 'images/home/slide1.jpg');
     @endphp
     <div class="slide {{ $index === 0 ? 'active' : '' }}" style="background-image: url('{{ $bgImage }}');">
         <div class="slide-overlay">
